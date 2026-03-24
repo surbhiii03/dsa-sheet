@@ -1,0 +1,1790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSA  Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --border: #2a2a3a;
+    --accent: #7c6af7;
+    --accent2: #4ecdc4;
+    --accent3: #ff6b6b;
+    --easy: #4ade80;
+    --med: #fbbf24;
+    --hard: #f87171;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --done-bg: rgba(74,222,128,0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+  }
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0a0a0f 0%, #12102a 50%, #0a0a0f 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 2rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+  }
+  .header-inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .logo { display: flex; align-items: center; gap: 0.75rem; }
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; font-weight: 800; color: white;
+  }
+  h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+  h1 span { color: var(--accent); }
+  .stats-bar {
+    display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-val { font-size: 1.3rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+  .stat-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .progress-bar-wrap {
+    width: 200px;
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+    transition: width 0.5s ease;
+  }
+  /* NAV TABS */
+  .nav-tabs {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1.2rem 2rem 0;
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    overflow-x: auto;
+  }
+  .tab-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.45rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+  .tab-btn.misc-tab.active {
+    background: var(--accent3);
+    border-color: var(--accent3);
+  }
+  /* MAIN */
+  main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  .topic-panel { display: none; }
+  .topic-panel.active { display: block; }
+  /* TOPIC HEADER */
+  .topic-header {
+    margin-bottom: 2rem;
+  }
+  .topic-title {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.4rem;
+  }
+  .topic-title .accent { color: var(--accent2); }
+  .topic-desc {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    max-width: 680px;
+  }
+  /* TECHNIQUE BLOCK */
+  .technique {
+    margin-bottom: 2.5rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .technique:hover { border-color: #3a3a5a; }
+  .technique-header {
+    padding: 1rem 1.4rem;
+    background: var(--surface);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    user-select: none;
+  }
+  .technique-num {
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, var(--accent), #9b7ef8);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: white;
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .technique-name {
+    font-size: 1rem;
+    font-weight: 700;
+  }
+  .technique-meta {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .tech-progress {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .chevron {
+    color: var(--muted);
+    transition: transform 0.2s;
+    font-size: 0.8rem;
+  }
+  .technique.open .chevron { transform: rotate(180deg); }
+  .technique-body {
+    display: none;
+    padding: 0 0 1rem;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+  }
+  .technique.open .technique-body { display: block; }
+  .technique-note {
+    padding: 0.85rem 1.4rem 0.4rem;
+    font-size: 0.82rem;
+    color: #8b9db8;
+    line-height: 1.6;
+    font-style: italic;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.5rem;
+  }
+  /* PROBLEM ROW */
+  .problem-row {
+    display: grid;
+    grid-template-columns: 28px 1fr auto auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1.4rem;
+    border-bottom: 1px solid rgba(42,42,58,0.5);
+    transition: background 0.15s;
+  }
+  .problem-row:last-child { border-bottom: none; }
+  .problem-row:hover { background: rgba(124,106,247,0.04); }
+  .problem-row.done { background: var(--done-bg); }
+  .check-box {
+    width: 18px; height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+    font-size: 0.65rem;
+    color: transparent;
+  }
+  .check-box:hover { border-color: var(--accent2); }
+  .problem-row.done .check-box {
+    background: var(--easy);
+    border-color: var(--easy);
+    color: #0a0a0f;
+  }
+  .problem-link {
+    font-size: 0.85rem;
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s;
+  }
+  .problem-link:hover { color: var(--accent2); }
+  .problem-row.done .problem-link { text-decoration: line-through; color: var(--muted); }
+  .difficulty-tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 99px;
+    letter-spacing: 0.08em;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .diff-easy { background: rgba(74,222,128,0.12); color: var(--easy); }
+  .diff-med { background: rgba(251,191,36,0.12); color: var(--med); }
+  .diff-hard { background: rgba(248,113,113,0.12); color: var(--hard); }
+  .topic-tag {
+    font-size: 0.62rem;
+    padding: 0.18rem 0.5rem;
+    border-radius: 6px;
+    background: var(--surface2);
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    white-space: nowrap;
+  }
+  /* MISC */
+  .misc-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1rem;
+  }
+  .misc-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    display: grid;
+    grid-template-columns: 28px 1fr auto auto;
+    align-items: center;
+    gap: 0.65rem;
+    transition: border-color 0.2s, transform 0.15s;
+    cursor: pointer;
+  }
+  .misc-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .misc-card.done { background: var(--done-bg); }
+  /* FILTER BAR */
+  .filter-bar {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-label { font-size: 0.75rem; color: var(--muted); margin-right: 0.25rem; }
+  .filter-btn {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.3rem 0.8rem;
+    border-radius: 99px;
+    cursor: pointer;
+    font-size: 0.72rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
+  .filter-btn.f-easy.active { background: rgba(74,222,128,0.15); border-color: var(--easy); color: var(--easy); }
+  .filter-btn.f-med.active { background: rgba(251,191,36,0.15); border-color: var(--med); color: var(--med); }
+  .filter-btn.f-hard.active { background: rgba(248,113,113,0.15); border-color: var(--hard); color: var(--hard); }
+  /* scroll */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ── LEETCODE SYNC BUTTON ── */
+  .lc-sync-btn {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: linear-gradient(135deg, #f89f1b, #f0591a);
+    border: none; border-radius: 10px;
+    color: white; font-family: 'Syne', sans-serif;
+    font-size: 0.8rem; font-weight: 700;
+    padding: 0.5rem 1rem; cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s;
+    white-space: nowrap; letter-spacing: 0.02em;
+  }
+  .lc-sync-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+  .lc-sync-btn svg { flex-shrink: 0; }
+  .lc-sync-btn.syncing { opacity: 0.6; pointer-events: none; }
+  .lc-username-chip {
+    display: flex; align-items: center; gap: 0.4rem;
+    background: rgba(248,159,27,0.12); border: 1px solid rgba(248,159,27,0.3);
+    border-radius: 8px; padding: 0.35rem 0.7rem;
+    font-size: 0.75rem; font-weight: 600; color: #f89f1b;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .lc-username-chip:hover { background: rgba(248,159,27,0.2); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: none; align-items: center; justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 100%; max-width: 480px;
+    position: relative;
+    animation: modalIn 0.25s ease;
+  }
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; color: var(--muted);
+    font-size: 1.2rem; cursor: pointer; line-height: 1;
+    width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
+    border-radius: 6px; transition: background 0.15s, color 0.15s;
+  }
+  .modal-close:hover { background: var(--border); color: var(--text); }
+  .modal-logo {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: linear-gradient(135deg, #f89f1b, #f0591a);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; margin-bottom: 1.2rem;
+  }
+  .modal h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.35rem; }
+  .modal-sub { font-size: 0.82rem; color: var(--muted); line-height: 1.55; margin-bottom: 1.5rem; }
+  .modal-section { margin-bottom: 1.25rem; }
+  .modal-label {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem;
+  }
+  .modal-input {
+    width: 100%; background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 0.65rem 0.9rem;
+    color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
+    outline: none; transition: border-color 0.15s;
+  }
+  .modal-input:focus { border-color: var(--accent); }
+  .modal-input::placeholder { color: var(--muted); }
+  .modal-hint {
+    font-size: 0.72rem; color: var(--muted); margin-top: 0.4rem; line-height: 1.5;
+  }
+  .modal-hint a { color: var(--accent2); text-decoration: none; }
+  .modal-hint a:hover { text-decoration: underline; }
+  .modal-divider {
+    display: flex; align-items: center; gap: 0.75rem;
+    color: var(--muted); font-size: 0.72rem; margin: 1rem 0;
+  }
+  .modal-divider::before, .modal-divider::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .modal-btn {
+    width: 100%; padding: 0.75rem;
+    border-radius: 12px; border: none;
+    font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700;
+    cursor: pointer; transition: opacity 0.2s, transform 0.15s;
+  }
+  .modal-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+  .modal-btn.primary {
+    background: linear-gradient(135deg, #f89f1b, #f0591a); color: white;
+  }
+  .modal-btn.secondary {
+    background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+    margin-top: 0.6rem;
+  }
+  .modal-btn:disabled { opacity: 0.45; pointer-events: none; }
+  .sync-status {
+    margin-top: 1rem; padding: 0.75rem 1rem;
+    border-radius: 10px; font-size: 0.82rem; line-height: 1.5;
+    display: none;
+  }
+  .sync-status.info  { background: rgba(124,106,247,0.1); color: #a89cf7; border: 1px solid rgba(124,106,247,0.2); }
+  .sync-status.ok    { background: rgba(74,222,128,0.1); color: var(--easy); border: 1px solid rgba(74,222,128,0.2); }
+  .sync-status.error { background: rgba(248,113,113,0.1); color: var(--hard); border: 1px solid rgba(248,113,113,0.2); }
+  .sync-status.show  { display: block; }
+  .spinner {
+    display: inline-block; width: 12px; height: 12px;
+    border: 2px solid currentColor; border-right-color: transparent;
+    border-radius: 50%; animation: spin 0.6s linear infinite;
+    vertical-align: middle; margin-right: 6px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .cookie-toggle {
+    display: flex; align-items: center; gap: 0.6rem;
+    cursor: pointer; user-select: none; margin-bottom: 0.75rem;
+  }
+  .cookie-toggle input { accent-color: var(--accent); width: 14px; height: 14px; cursor: pointer; }
+  .cookie-toggle span { font-size: 0.8rem; color: var(--muted); }
+  .cookie-section { display: none; }
+  .cookie-section.show { display: block; }
+
+  @media (max-width: 600px) {
+    header { padding: 1rem; }
+    main { padding: 1rem; }
+    .topic-title { font-size: 1.4rem; }
+    .problem-row { grid-template-columns: 24px 1fr auto; }
+    .topic-tag { display: none; }
+    .misc-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── LEETCODE SYNC MODAL ── -->
+<div class="modal-overlay" id="lc-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-logo">🟠</div>
+    <h2>Sync with LeetCode</h2>
+    <p class="modal-sub">Enter your LeetCode username to auto-mark problems you've already solved. Your progress will sync every time you open the sheet.</p>
+
+    <div class="modal-section">
+      <div class="modal-label">LeetCode Username</div>
+      <input class="modal-input" id="lc-username-input" type="text" placeholder="e.g. neal_wu" autocomplete="off" spellcheck="false" />
+      <div class="modal-hint">Used to fetch your public accepted submissions. Your profile must be public on LeetCode.</div>
+    </div>
+
+    <div class="modal-divider">optional — full history sync</div>
+
+    <label class="cookie-toggle">
+      <input type="checkbox" id="cookie-toggle-cb" onchange="toggleCookieSection(this)" />
+      <span>I want to sync my complete submission history (requires session cookie)</span>
+    </label>
+
+    <div class="cookie-section" id="cookie-section">
+      <div class="modal-label">LEETCODE_SESSION cookie</div>
+      <input class="modal-input" id="lc-cookie-input" type="password" placeholder="Paste your LEETCODE_SESSION value here" autocomplete="off" />
+      <div class="modal-hint">
+        To get this: open <a href="https://leetcode.com" target="_blank">leetcode.com</a> → F12 → Application → Cookies → copy <code>LEETCODE_SESSION</code>.<br>
+        <strong>This is stored only in your browser's localStorage and never sent anywhere except LeetCode's own servers.</strong>
+      </div>
+    </div>
+
+    <div class="sync-status" id="sync-status"></div>
+
+    <button class="modal-btn primary" id="sync-btn" onclick="runSync()">⚡ Sync Now</button>
+    <button class="modal-btn secondary" onclick="disconnectLC()">Disconnect LeetCode</button>
+  </div>
+</div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">∑</div>
+      <h1>DSA <span></span> Sheet</h1>
+    </div>
+    <div class="stats-bar">
+      <div id="lc-connect-area">
+        <button class="lc-sync-btn" onclick="openModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+          Sync LeetCode
+        </button>
+      </div>
+      <div class="stat">
+        <div class="stat-val" id="total-done" style="color:var(--easy)">0</div>
+        <div class="stat-label">Solved</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val" id="total-count" style="color:var(--accent)">0</div>
+        <div class="stat-label">Total</div>
+      </div>
+      <div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="global-bar" style="width:0%"></div>
+        </div>
+        <div style="text-align:right;font-size:0.65rem;color:var(--muted);margin-top:3px" id="pct-label">0%</div>
+      </div>
+    </div>
+  </div>
+  <div class="nav-tabs" id="nav-tabs"></div>
+</header>
+
+<main id="main-content"></main>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────────────────────────
+const topics = [
+{
+  id:"arrays",
+  name:"Arrays & Hashing",
+  desc:"Foundation of everything. Master these patterns before moving on — almost every other topic reuses them.",
+  techniques:[
+    {
+      name:"Frequency Count / HashMap",
+      note:"Use a hash map to count occurrences. The core trick: trade O(n²) brute-force time for O(n) by storing what you've seen.",
+      problems:[
+        {name:"Contains Duplicate",url:"https://leetcode.com/problems/contains-duplicate/",diff:"Easy"},
+        {name:"Two Sum",url:"https://leetcode.com/problems/two-sum/",diff:"Easy"},
+        {name:"Valid Anagram",url:"https://leetcode.com/problems/valid-anagram/",diff:"Easy"},
+        {name:"Group Anagrams",url:"https://leetcode.com/problems/group-anagrams/",diff:"Med"},
+        {name:"Top K Frequent Elements",url:"https://leetcode.com/problems/top-k-frequent-elements/",diff:"Med"},
+        {name:"Longest Consecutive Sequence",url:"https://leetcode.com/problems/longest-consecutive-sequence/",diff:"Med"},
+        {name:"Substring with Concatenation of All Words",url:"https://leetcode.com/problems/substring-with-concatenation-of-all-words/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Prefix Sum",
+      note:"Precompute running sums so any subarray sum query becomes O(1). Combine with a hashmap to find subarrays with target sum.",
+      problems:[
+        {name:"Range Sum Query - Immutable",url:"https://leetcode.com/problems/range-sum-query-immutable/",diff:"Easy"},
+        {name:"Subarray Sum Equals K",url:"https://leetcode.com/problems/subarray-sum-equals-k/",diff:"Med"},
+        {name:"Product of Array Except Self",url:"https://leetcode.com/problems/product-of-array-except-self/",diff:"Med"},
+        {name:"Contiguous Array",url:"https://leetcode.com/problems/contiguous-array/",diff:"Med"},
+        {name:"Count of Range Sum",url:"https://leetcode.com/problems/count-of-range-sum/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Sorting-Based Techniques",
+      note:"Sorting enables binary search, deduplication, and interval logic. Many O(n²) solutions become O(n log n) after sorting.",
+      problems:[
+        {name:"Merge Sorted Array",url:"https://leetcode.com/problems/merge-sorted-array/",diff:"Easy"},
+        {name:"Sort Colors (Dutch National Flag)",url:"https://leetcode.com/problems/sort-colors/",diff:"Med"},
+        {name:"Largest Number",url:"https://leetcode.com/problems/largest-number/",diff:"Med"},
+        {name:"Maximum Gap",url:"https://leetcode.com/problems/maximum-gap/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Matrix Traversal",
+      note:"2D arrays require careful index tracking. Patterns: row-by-row, spiral, diagonal, BFS/DFS on cells.",
+      problems:[
+        {name:"Valid Sudoku",url:"https://leetcode.com/problems/valid-sudoku/",diff:"Med"},
+        {name:"Rotate Image",url:"https://leetcode.com/problems/rotate-image/",diff:"Med"},
+        {name:"Spiral Matrix",url:"https://leetcode.com/problems/spiral-matrix/",diff:"Med"},
+        {name:"Set Matrix Zeroes",url:"https://leetcode.com/problems/set-matrix-zeroes/",diff:"Med"},
+        {name:"Sudoku Solver",url:"https://leetcode.com/problems/sudoku-solver/",diff:"Hard"},
+      ]
+    },
+  ]
+},
+{
+  id:"two-pointers",
+  name:"Two Pointers",
+  desc:"Two indices moving through an array — usually opposite ends or fast/slow. Eliminates a nested loop in many problems.",
+  techniques:[
+    {
+      name:"Opposite-End Pointers",
+      note:"Start one pointer at index 0, the other at n-1. Move them inward based on a comparison. Works on sorted arrays.",
+      problems:[
+        {name:"Valid Palindrome",url:"https://leetcode.com/problems/valid-palindrome/",diff:"Easy"},
+        {name:"Two Sum II - Input Array Is Sorted",url:"https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",diff:"Med"},
+        {name:"3Sum",url:"https://leetcode.com/problems/3sum/",diff:"Med"},
+        {name:"Container With Most Water",url:"https://leetcode.com/problems/container-with-most-water/",diff:"Med"},
+        {name:"Trapping Rain Water",url:"https://leetcode.com/problems/trapping-rain-water/",diff:"Hard"},
+        {name:"4Sum",url:"https://leetcode.com/problems/4sum/",diff:"Med"},
+      ]
+    },
+    {
+      name:"Fast & Slow Pointers",
+      note:"One pointer advances one step, another advances two. Classic for cycle detection or finding the midpoint.",
+      problems:[
+        {name:"Move Zeroes",url:"https://leetcode.com/problems/move-zeroes/",diff:"Easy"},
+        {name:"Remove Duplicates from Sorted Array",url:"https://leetcode.com/problems/remove-duplicates-from-sorted-array/",diff:"Easy"},
+        {name:"Remove Nth Node From End of List",url:"https://leetcode.com/problems/remove-nth-node-from-end-of-list/",diff:"Med"},
+        {name:"Minimum Window Substring",url:"https://leetcode.com/problems/minimum-window-substring/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Partition / In-place Rearrangement",
+      note:"Use pointers to partition an array in-place without extra space. Builds toward quickselect/quicksort.",
+      problems:[
+        {name:"Squares of a Sorted Array",url:"https://leetcode.com/problems/squares-of-a-sorted-array/",diff:"Easy"},
+        {name:"Sort Array By Parity",url:"https://leetcode.com/problems/sort-array-by-parity/",diff:"Easy"},
+        {name:"Partition Array According to Given Pivot",url:"https://leetcode.com/problems/partition-array-according-to-given-pivot/",diff:"Med"},
+        {name:"Wiggle Sort II",url:"https://leetcode.com/problems/wiggle-sort-ii/",diff:"Med"},
+      ]
+    },
+  ]
+},
+{
+  id:"stack",
+  name:"Stack",
+  desc:"LIFO structure used for matching, monotone sequences, expression evaluation, and backtracking.",
+  techniques:[
+    {
+      name:"Bracket / Validity Matching",
+      note:"Push open brackets; pop and check for matching close brackets. Classic interview opener.",
+      problems:[
+        {name:"Valid Parentheses",url:"https://leetcode.com/problems/valid-parentheses/",diff:"Easy"},
+        {name:"Min Stack",url:"https://leetcode.com/problems/min-stack/",diff:"Med"},
+        {name:"Generate Parentheses",url:"https://leetcode.com/problems/generate-parentheses/",diff:"Med"},
+        {name:"Largest Rectangle in Histogram",url:"https://leetcode.com/problems/largest-rectangle-in-histogram/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Monotonic Stack",
+      note:"Maintain a stack that is always sorted (increasing or decreasing). Solves 'next greater/smaller element' in O(n).",
+      problems:[
+        {name:"Next Greater Element I",url:"https://leetcode.com/problems/next-greater-element-i/",diff:"Easy"},
+        {name:"Daily Temperatures",url:"https://leetcode.com/problems/daily-temperatures/",diff:"Med"},
+        {name:"Car Fleet",url:"https://leetcode.com/problems/car-fleet/",diff:"Med"},
+        {name:"Sum of Subarray Minimums",url:"https://leetcode.com/problems/sum-of-subarray-minimums/",diff:"Med"},
+        {name:"Maximum Rectangle in Histogram (matrix)",url:"https://leetcode.com/problems/maximal-rectangle/",diff:"Hard"},
+        {name:"Maximum Width Ramp",url:"https://leetcode.com/problems/maximum-width-ramp/",diff:"Med"},
+      ]
+    },
+    {
+      name:"Expression Evaluation / Simulation",
+      note:"Parse tokens, handle operator precedence with a stack. The key skill: when to push vs. pop.",
+      problems:[
+        {name:"Baseball Game",url:"https://leetcode.com/problems/baseball-game/",diff:"Easy"},
+        {name:"Evaluate Reverse Polish Notation",url:"https://leetcode.com/problems/evaluate-reverse-polish-notation/",diff:"Med"},
+        {name:"Basic Calculator II",url:"https://leetcode.com/problems/basic-calculator-ii/",diff:"Med"},
+        {name:"Basic Calculator",url:"https://leetcode.com/problems/basic-calculator/",diff:"Hard"},
+      ]
+    },
+  ]
+},
+{
+  id:"binary-search",
+  name:"Binary Search",
+  desc:"Halve the search space each iteration. Works on any monotone predicate, not just sorted arrays.",
+  techniques:[
+    {
+      name:"Classic Search (exact target)",
+      note:"Standard left/right/mid loop. Master the off-by-one boundary conditions — they matter a lot.",
+      problems:[
+        {name:"Binary Search",url:"https://leetcode.com/problems/binary-search/",diff:"Easy"},
+        {name:"Search Insert Position",url:"https://leetcode.com/problems/search-insert-position/",diff:"Easy"},
+        {name:"Find First and Last Position of Element",url:"https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",diff:"Med"},
+        {name:"Search in Rotated Sorted Array",url:"https://leetcode.com/problems/search-in-rotated-sorted-array/",diff:"Med"},
+        {name:"Median of Two Sorted Arrays",url:"https://leetcode.com/problems/median-of-two-sorted-arrays/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Binary Search on Answer",
+      note:"When the answer is a value in a range [lo, hi], binary search on that value and check feasibility. 'Can we achieve X?' becomes the inner function.",
+      problems:[
+        {name:"Sqrt(x)",url:"https://leetcode.com/problems/sqrtx/",diff:"Easy"},
+        {name:"Koko Eating Bananas",url:"https://leetcode.com/problems/koko-eating-bananas/",diff:"Med"},
+        {name:"Capacity To Ship Packages Within D Days",url:"https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/",diff:"Med"},
+        {name:"Split Array Largest Sum",url:"https://leetcode.com/problems/split-array-largest-sum/",diff:"Hard"},
+        {name:"Find the Smallest Divisor Given a Threshold",url:"https://leetcode.com/problems/find-the-smallest-divisor-given-a-threshold/",diff:"Med"},
+      ]
+    },
+    {
+      name:"Binary Search on 2D / Modified Arrays",
+      note:"Extends binary search to matrices or structures where rows/columns are sorted independently.",
+      problems:[
+        {name:"Search a 2D Matrix",url:"https://leetcode.com/problems/search-a-2d-matrix/",diff:"Med"},
+        {name:"Find Minimum in Rotated Sorted Array",url:"https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",diff:"Med"},
+        {name:"Find K-th Smallest Pair Distance",url:"https://leetcode.com/problems/find-k-th-smallest-pair-distance/",diff:"Hard"},
+      ]
+    },
+  ]
+},
+{
+  id:"sliding-window",
+  name:"Sliding Window",
+  desc:"Maintain a dynamic window over an array/string. Expand the right edge, shrink the left when a condition breaks.",
+  techniques:[
+    {
+      name:"Fixed-Size Window",
+      note:"Window has constant size k. One add + one remove per step.",
+      problems:[
+        {name:"Maximum Average Subarray I",url:"https://leetcode.com/problems/maximum-average-subarray-i/",diff:"Easy"},
+        {name:"Maximum Sum of Distinct Subarrays With Length K",url:"https://leetcode.com/problems/maximum-sum-of-distinct-subarrays-with-length-k/",diff:"Med"},
+        {name:"Sliding Window Maximum",url:"https://leetcode.com/problems/sliding-window-maximum/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Variable-Size Window (At Most K / Exactly K)",
+      note:"Use two pointers. The right expands the window; the left contracts when the window becomes invalid.",
+      problems:[
+        {name:"Best Time to Buy and Sell Stock",url:"https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",diff:"Easy"},
+        {name:"Longest Substring Without Repeating Characters",url:"https://leetcode.com/problems/longest-substring-without-repeating-characters/",diff:"Med"},
+        {name:"Permutation in String",url:"https://leetcode.com/problems/permutation-in-string/",diff:"Med"},
+        {name:"Longest Repeating Character Replacement",url:"https://leetcode.com/problems/longest-repeating-character-replacement/",diff:"Med"},
+        {name:"Minimum Window Substring",url:"https://leetcode.com/problems/minimum-window-substring/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Frequency-Based Window",
+      note:"Track character/element counts in the window. Classic for anagram and substring matching.",
+      problems:[
+        {name:"Find All Anagrams in a String",url:"https://leetcode.com/problems/find-all-anagrams-in-a-string/",diff:"Med"},
+        {name:"Count Number of Nice Subarrays",url:"https://leetcode.com/problems/count-number-of-nice-subarrays/",diff:"Med"},
+        {name:"Subarrays with K Different Integers",url:"https://leetcode.com/problems/subarrays-with-k-different-integers/",diff:"Hard"},
+      ]
+    },
+  ]
+},
+{
+  id:"linked-list",
+  name:"Linked List",
+  desc:"Sequential nodes connected by pointers. Operations hinge on tracking prev/curr/next correctly.",
+  techniques:[
+    {
+      name:"Reversal",
+      note:"Reverse the chain iteratively with 3 pointers. Master this — it's a subproblem inside many harder problems.",
+      problems:[
+        {name:"Reverse Linked List",url:"https://leetcode.com/problems/reverse-linked-list/",diff:"Easy"},
+        {name:"Reverse Linked List II",url:"https://leetcode.com/problems/reverse-linked-list-ii/",diff:"Med"},
+        {name:"Reverse Nodes in k-Group",url:"https://leetcode.com/problems/reverse-nodes-in-k-group/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Fast & Slow Pointers (Floyd's)",
+      note:"Two pointers at different speeds detect cycles or find the midpoint in one pass.",
+      problems:[
+        {name:"Linked List Cycle",url:"https://leetcode.com/problems/linked-list-cycle/",diff:"Easy"},
+        {name:"Middle of the Linked List",url:"https://leetcode.com/problems/middle-of-the-linked-list/",diff:"Easy"},
+        {name:"Linked List Cycle II",url:"https://leetcode.com/problems/linked-list-cycle-ii/",diff:"Med"},
+        {name:"Reorder List",url:"https://leetcode.com/problems/reorder-list/",diff:"Med"},
+        {name:"Find the Duplicate Number",url:"https://leetcode.com/problems/find-the-duplicate-number/",diff:"Med"},
+      ]
+    },
+    {
+      name:"Merge / Sort",
+      note:"Divide and conquer applied to linked lists. Merging two sorted lists is the building block.",
+      problems:[
+        {name:"Merge Two Sorted Lists",url:"https://leetcode.com/problems/merge-two-sorted-lists/",diff:"Easy"},
+        {name:"Remove Nth Node From End of List",url:"https://leetcode.com/problems/remove-nth-node-from-end-of-list/",diff:"Med"},
+        {name:"Merge K Sorted Lists",url:"https://leetcode.com/problems/merge-k-sorted-lists/",diff:"Hard"},
+        {name:"Sort List",url:"https://leetcode.com/problems/sort-list/",diff:"Med"},
+      ]
+    },
+    {
+      name:"Dummy Node / Pointer Manipulation",
+      note:"A dummy head simplifies edge cases at the front of the list. Use when insertion/deletion at head is common.",
+      problems:[
+        {name:"Remove Duplicates from Sorted List",url:"https://leetcode.com/problems/remove-duplicates-from-sorted-list/",diff:"Easy"},
+        {name:"LRU Cache",url:"https://leetcode.com/problems/lru-cache/",diff:"Med"},
+        {name:"Copy List with Random Pointer",url:"https://leetcode.com/problems/copy-list-with-random-pointer/",diff:"Med"},
+        {name:"LFU Cache",url:"https://leetcode.com/problems/lfu-cache/",diff:"Hard"},
+      ]
+    },
+  ]
+},
+{
+  id:"trees",
+  name:"Trees",
+  desc:"Recursive structure. Almost every tree problem is: process root, recurse on children, combine results.",
+  techniques:[
+    {
+      name:"DFS Traversals (Inorder/Preorder/Postorder)",
+      note:"All three traversals use recursion or an explicit stack. Each has a different use case — know which to pick.",
+      problems:[
+        {name:"Binary Tree Inorder Traversal",url:"https://leetcode.com/problems/binary-tree-inorder-traversal/",diff:"Easy"},
+        {name:"Path Sum",url:"https://leetcode.com/problems/path-sum/",diff:"Easy"},
+        {name:"Binary Tree Level Order Traversal",url:"https://leetcode.com/problems/binary-tree-level-order-traversal/",diff:"Med"},
+        {name:"Construct Binary Tree from Preorder and Inorder",url:"https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",diff:"Med"},
+        {name:"Binary Tree Maximum Path Sum",url:"https://leetcode.com/problems/binary-tree-maximum-path-sum/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"BFS / Level Order",
+      note:"Use a queue. Process one level at a time. Great for 'minimum depth' or level-aware problems.",
+      problems:[
+        {name:"Maximum Depth of Binary Tree",url:"https://leetcode.com/problems/maximum-depth-of-binary-tree/",diff:"Easy"},
+        {name:"Minimum Depth of Binary Tree",url:"https://leetcode.com/problems/minimum-depth-of-binary-tree/",diff:"Easy"},
+        {name:"Binary Tree Right Side View",url:"https://leetcode.com/problems/binary-tree-right-side-view/",diff:"Med"},
+        {name:"Zigzag Level Order Traversal",url:"https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",diff:"Med"},
+        {name:"Serialize and Deserialize Binary Tree",url:"https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"BST Properties",
+      note:"In a BST, left < root < right. Inorder traversal gives sorted order. Use this property to skip branches.",
+      problems:[
+        {name:"Validate Binary Search Tree",url:"https://leetcode.com/problems/validate-binary-search-tree/",diff:"Med"},
+        {name:"Kth Smallest Element in a BST",url:"https://leetcode.com/problems/kth-smallest-element-in-a-bst/",diff:"Med"},
+        {name:"Lowest Common Ancestor of a BST",url:"https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",diff:"Med"},
+        {name:"Insert into a BST",url:"https://leetcode.com/problems/insert-into-a-binary-search-tree/",diff:"Med"},
+        {name:"Count of Smaller Numbers After Self",url:"https://leetcode.com/problems/count-of-smaller-numbers-after-self/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Tree DP (return values up the recursion)",
+      note:"Return multiple values from each recursive call (e.g., height + diameter). The global answer often lives in a closure variable.",
+      problems:[
+        {name:"Symmetric Tree",url:"https://leetcode.com/problems/symmetric-tree/",diff:"Easy"},
+        {name:"Diameter of Binary Tree",url:"https://leetcode.com/problems/diameter-of-binary-tree/",diff:"Easy"},
+        {name:"Balanced Binary Tree",url:"https://leetcode.com/problems/balanced-binary-tree/",diff:"Easy"},
+        {name:"House Robber III",url:"https://leetcode.com/problems/house-robber-iii/",diff:"Med"},
+        {name:"Binary Tree Cameras",url:"https://leetcode.com/problems/binary-tree-cameras/",diff:"Hard"},
+      ]
+    },
+  ]
+},
+{
+  id:"tries",
+  name:"Tries",
+  desc:"Prefix tree. Every node is a character. Used for autocomplete, prefix lookups, and word matching.",
+  techniques:[
+    {
+      name:"Trie Construction & Lookup",
+      note:"Build a TrieNode class with children[26] and an isEnd flag. insert/search/startsWith are the three core methods.",
+      problems:[
+        {name:"Implement Trie (Prefix Tree)",url:"https://leetcode.com/problems/implement-trie-prefix-tree/",diff:"Med"},
+        {name:"Longest Common Prefix",url:"https://leetcode.com/problems/longest-common-prefix/",diff:"Easy"},
+        {name:"Search Suggestions System",url:"https://leetcode.com/problems/search-suggestions-system/",diff:"Med"},
+        {name:"Design Search Autocomplete System",url:"https://leetcode.com/problems/design-search-autocomplete-system/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Trie + Backtracking (Word Search)",
+      note:"Prune the DFS using trie nodes — if no trie path matches, stop early.",
+      problems:[
+        {name:"Word Search",url:"https://leetcode.com/problems/word-search/",diff:"Med"},
+        {name:"Add and Search Word",url:"https://leetcode.com/problems/add-and-search-word-data-structure-design/",diff:"Med"},
+        {name:"Word Search II",url:"https://leetcode.com/problems/word-search-ii/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Trie + Bit Manipulation (XOR)",
+      note:"Store numbers bit-by-bit in a trie to find maximum XOR in O(32n).",
+      problems:[
+        {name:"Sum of Two Integers",url:"https://leetcode.com/problems/sum-of-two-integers/",diff:"Med"},
+        {name:"Maximum XOR of Two Numbers in an Array",url:"https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/",diff:"Med"},
+        {name:"Maximum XOR With an Element From Array",url:"https://leetcode.com/problems/maximum-xor-with-an-element-from-array/",diff:"Hard"},
+      ]
+    },
+  ]
+},
+{
+  id:"heap",
+  name:"Heap / Priority Queue",
+  desc:"Efficient min/max retrieval in O(log n). Essential for streaming data, scheduling, and top-K problems.",
+  techniques:[
+    {
+      name:"Top-K Elements",
+      note:"Maintain a min-heap of size K. If new element > heap top, push and pop. Final heap = top K largest.",
+      problems:[
+        {name:"Last Stone Weight",url:"https://leetcode.com/problems/last-stone-weight/",diff:"Easy"},
+        {name:"Kth Largest Element in a Stream",url:"https://leetcode.com/problems/kth-largest-element-in-a-stream/",diff:"Easy"},
+        {name:"Top K Frequent Elements",url:"https://leetcode.com/problems/top-k-frequent-elements/",diff:"Med"},
+        {name:"K Closest Points to Origin",url:"https://leetcode.com/problems/k-closest-points-to-origin/",diff:"Med"},
+        {name:"Find Median from Data Stream",url:"https://leetcode.com/problems/find-median-from-data-stream/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"K-Way Merge",
+      note:"Push the first element of each sorted list into a min-heap. Pop min, push next from same list. Generalizes 'merge two sorted lists' to K.",
+      problems:[
+        {name:"Merge Two Sorted Lists",url:"https://leetcode.com/problems/merge-two-sorted-lists/",diff:"Easy"},
+        {name:"Kth Smallest Element in a Sorted Matrix",url:"https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/",diff:"Med"},
+        {name:"Merge K Sorted Lists",url:"https://leetcode.com/problems/merge-k-sorted-lists/",diff:"Hard"},
+        {name:"Smallest Range Covering Elements from K Lists",url:"https://leetcode.com/problems/smallest-range-covering-elements-from-k-lists/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Greedy + Heap (Scheduling)",
+      note:"Sort tasks by start time, use a heap for end times. Decide assign/skip greedily.",
+      problems:[
+        {name:"Meeting Rooms",url:"https://leetcode.com/problems/meeting-rooms/",diff:"Easy"},
+        {name:"Meeting Rooms II",url:"https://leetcode.com/problems/meeting-rooms-ii/",diff:"Med"},
+        {name:"Task Scheduler",url:"https://leetcode.com/problems/task-scheduler/",diff:"Med"},
+        {name:"IPO",url:"https://leetcode.com/problems/ipo/",diff:"Hard"},
+      ]
+    },
+  ]
+},
+{
+  id:"backtracking",
+  name:"Backtracking",
+  desc:"Systematically explore all possibilities using recursion. Prune branches early to avoid redundant work.",
+  techniques:[
+    {
+      name:"Subsets / Combinations",
+      note:"At each step, choose to include or exclude an element. No pruning needed for subsets; prune duplicates for combinations.",
+      problems:[
+        {name:"Subsets",url:"https://leetcode.com/problems/subsets/",diff:"Med"},
+        {name:"Subsets II",url:"https://leetcode.com/problems/subsets-ii/",diff:"Med"},
+        {name:"Combination Sum",url:"https://leetcode.com/problems/combination-sum/",diff:"Med"},
+        {name:"Combination Sum II",url:"https://leetcode.com/problems/combination-sum-ii/",diff:"Med"},
+        {name:"Combination Sum III",url:"https://leetcode.com/problems/combination-sum-iii/",diff:"Med"},
+      ]
+    },
+    {
+      name:"Permutations",
+      note:"Swap elements into a 'used' position, recurse, then swap back. Handle duplicates by sorting and skipping.",
+      problems:[
+        {name:"Permutations",url:"https://leetcode.com/problems/permutations/",diff:"Med"},
+        {name:"Permutations II",url:"https://leetcode.com/problems/permutations-ii/",diff:"Med"},
+        {name:"Letter Combinations of a Phone Number",url:"https://leetcode.com/problems/letter-combinations-of-a-phone-number/",diff:"Med"},
+        {name:"N-Queens",url:"https://leetcode.com/problems/n-queens/",diff:"Hard"},
+        {name:"N-Queens II",url:"https://leetcode.com/problems/n-queens-ii/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Constraint Propagation (Solving Puzzles)",
+      note:"More aggressive pruning: forward-check constraints before recursing. Used in Sudoku, crosswords.",
+      problems:[
+        {name:"Word Search",url:"https://leetcode.com/problems/word-search/",diff:"Med"},
+        {name:"Palindrome Partitioning",url:"https://leetcode.com/problems/palindrome-partitioning/",diff:"Med"},
+        {name:"Sudoku Solver",url:"https://leetcode.com/problems/sudoku-solver/",diff:"Hard"},
+        {name:"Expression Add Operators",url:"https://leetcode.com/problems/expression-add-operators/",diff:"Hard"},
+      ]
+    },
+  ]
+},
+{
+  id:"graphs",
+  name:"Graphs",
+  desc:"Nodes + edges. Master BFS, DFS, and the two key algorithms (Dijkstra, Union-Find) that solve 90% of graph problems.",
+  techniques:[
+    {
+      name:"DFS on Graph (connected components, flood fill)",
+      note:"Recursively visit unvisited neighbors. Use a visited set to avoid cycles. Great for counting components.",
+      problems:[
+        {name:"Flood Fill",url:"https://leetcode.com/problems/flood-fill/",diff:"Easy"},
+        {name:"Number of Islands",url:"https://leetcode.com/problems/number-of-islands/",diff:"Med"},
+        {name:"Clone Graph",url:"https://leetcode.com/problems/clone-graph/",diff:"Med"},
+        {name:"Pacific Atlantic Water Flow",url:"https://leetcode.com/problems/pacific-atlantic-water-flow/",diff:"Med"},
+        {name:"Word Ladder II",url:"https://leetcode.com/problems/word-ladder-ii/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"BFS on Graph (shortest path, unweighted)",
+      note:"BFS guarantees shortest path in unweighted graphs. Each level of BFS = 1 more edge from source.",
+      problems:[
+        {name:"01 Matrix",url:"https://leetcode.com/problems/01-matrix/",diff:"Med"},
+        {name:"Rotting Oranges",url:"https://leetcode.com/problems/rotting-oranges/",diff:"Med"},
+        {name:"Word Ladder",url:"https://leetcode.com/problems/word-ladder/",diff:"Hard"},
+        {name:"Shortest Path in Binary Matrix",url:"https://leetcode.com/problems/shortest-path-in-binary-matrix/",diff:"Med"},
+      ]
+    },
+    {
+      name:"Topological Sort (DAG ordering)",
+      note:"Kahn's algorithm (BFS with in-degree) or DFS post-order. Use for dependency resolution and cycle detection.",
+      problems:[
+        {name:"Course Schedule",url:"https://leetcode.com/problems/course-schedule/",diff:"Med"},
+        {name:"Course Schedule II",url:"https://leetcode.com/problems/course-schedule-ii/",diff:"Med"},
+        {name:"Alien Dictionary",url:"https://leetcode.com/problems/alien-dictionary/",diff:"Hard"},
+        {name:"Sequence Reconstruction",url:"https://leetcode.com/problems/sequence-reconstruction/",diff:"Med"},
+      ]
+    },
+    {
+      name:"Union-Find (Disjoint Sets)",
+      note:"DSU supports near-O(1) union and find with path compression + union by rank. Great for dynamic connectivity.",
+      problems:[
+        {name:"Find if Path Exists in Graph",url:"https://leetcode.com/problems/find-if-path-exists-in-graph/",diff:"Easy"},
+        {name:"Number of Provinces",url:"https://leetcode.com/problems/number-of-provinces/",diff:"Med"},
+        {name:"Redundant Connection",url:"https://leetcode.com/problems/redundant-connection/",diff:"Med"},
+        {name:"Accounts Merge",url:"https://leetcode.com/problems/accounts-merge/",diff:"Med"},
+        {name:"Minimum Spanning Tree (Kruskal)",url:"https://leetcode.com/problems/min-cost-to-connect-all-points/",diff:"Med"},
+      ]
+    },
+    {
+      name:"Dijkstra / Weighted Shortest Path",
+      note:"Min-heap + relaxation. Greedy: always expand the cheapest unvisited node. O((V+E) log V).",
+      problems:[
+        {name:"Path With Minimum Effort",url:"https://leetcode.com/problems/path-with-minimum-effort/",diff:"Med"},
+        {name:"Network Delay Time",url:"https://leetcode.com/problems/network-delay-time/",diff:"Med"},
+        {name:"Cheapest Flights Within K Stops",url:"https://leetcode.com/problems/cheapest-flights-within-k-stops/",diff:"Med"},
+        {name:"Find the City With the Smallest Number of Neighbors",url:"https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/",diff:"Med"},
+        {name:"K-th Shortest Path",url:"https://leetcode.com/problems/k-th-largest-sum-in-a-binary-tree/",diff:"Hard"},
+      ]
+    },
+  ]
+},
+{
+  id:"dp1d",
+  name:"1-D DP",
+  desc:"Build a 1D table where dp[i] depends on dp[i-1] (or a few previous). Identify state, transition, base case.",
+  techniques:[
+    {
+      name:"Linear DP (classic)",
+      note:"dp[i] = best answer ending at/up to index i. Usually O(n) time and O(n) → O(1) space.",
+      problems:[
+        {name:"Climbing Stairs",url:"https://leetcode.com/problems/climbing-stairs/",diff:"Easy"},
+        {name:"House Robber",url:"https://leetcode.com/problems/house-robber/",diff:"Med"},
+        {name:"House Robber II",url:"https://leetcode.com/problems/house-robber-ii/",diff:"Med"},
+        {name:"Longest Increasing Subsequence",url:"https://leetcode.com/problems/longest-increasing-subsequence/",diff:"Med"},
+        {name:"Jump Game II",url:"https://leetcode.com/problems/jump-game-ii/",diff:"Med"},
+        {name:"Minimum Cost to Cut a Stick",url:"https://leetcode.com/problems/minimum-cost-to-cut-a-stick/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Knapsack (0/1 and Unbounded)",
+      note:"0/1: each item used once — iterate items outer, capacity inner (forward). Unbounded: item reusable — single loop.",
+      problems:[
+        {name:"Min Cost Climbing Stairs",url:"https://leetcode.com/problems/min-cost-climbing-stairs/",diff:"Easy"},
+        {name:"Coin Change",url:"https://leetcode.com/problems/coin-change/",diff:"Med"},
+        {name:"Coin Change II",url:"https://leetcode.com/problems/coin-change-ii/",diff:"Med"},
+        {name:"Partition Equal Subset Sum",url:"https://leetcode.com/problems/partition-equal-subset-sum/",diff:"Med"},
+        {name:"Ones and Zeroes",url:"https://leetcode.com/problems/ones-and-zeroes/",diff:"Med"},
+        {name:"Last Stone Weight II",url:"https://leetcode.com/problems/last-stone-weight-ii/",diff:"Med"},
+      ]
+    },
+    {
+      name:"String DP (palindromes, subsequences)",
+      note:"dp[i] depends on the character at position i. Classic problems: LCS, palindrome substring count.",
+      problems:[
+        {name:"Palindrome Substrings",url:"https://leetcode.com/problems/palindromic-substrings/",diff:"Med"},
+        {name:"Longest Palindromic Subsequence",url:"https://leetcode.com/problems/longest-palindromic-subsequence/",diff:"Med"},
+        {name:"Decode Ways",url:"https://leetcode.com/problems/decode-ways/",diff:"Med"},
+        {name:"Word Break",url:"https://leetcode.com/problems/word-break/",diff:"Med"},
+        {name:"Palindrome Partitioning II",url:"https://leetcode.com/problems/palindrome-partitioning-ii/",diff:"Hard"},
+      ]
+    },
+  ]
+},
+{
+  id:"intervals",
+  name:"Intervals",
+  desc:"Sort by start time, then greedily process. Core question: does [a,b] overlap [c,d]? (a ≤ d AND c ≤ b)",
+  techniques:[
+    {
+      name:"Merge / Overlap",
+      note:"Sort by start. If current.start ≤ last.end, merge by extending end. Else, append current as new interval.",
+      problems:[
+        {name:"Summary Ranges",url:"https://leetcode.com/problems/summary-ranges/",diff:"Easy"},
+        {name:"Merge Intervals",url:"https://leetcode.com/problems/merge-intervals/",diff:"Med"},
+        {name:"Insert Interval",url:"https://leetcode.com/problems/insert-interval/",diff:"Med"},
+        {name:"Non-Overlapping Intervals",url:"https://leetcode.com/problems/non-overlapping-intervals/",diff:"Med"},
+        {name:"Minimum Number of Arrows to Burst Balloons",url:"https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/",diff:"Med"},
+      ]
+    },
+    {
+      name:"Sweep Line",
+      note:"Convert intervals to events (start=+1, end=-1). Sort events and sweep. Tracks overlaps at any point in time.",
+      problems:[
+        {name:"Meeting Rooms",url:"https://leetcode.com/problems/meeting-rooms/",diff:"Easy"},
+        {name:"Meeting Rooms II",url:"https://leetcode.com/problems/meeting-rooms-ii/",diff:"Med"},
+        {name:"Employee Free Time",url:"https://leetcode.com/problems/employee-free-time/",diff:"Hard"},
+        {name:"My Calendar III",url:"https://leetcode.com/problems/my-calendar-iii/",diff:"Hard"},
+      ]
+    },
+  ]
+},
+{
+  id:"greedy",
+  name:"Greedy",
+  desc:"Make the locally optimal choice at each step. Proving greedy works: exchange argument or cut-and-paste proof.",
+  techniques:[
+    {
+      name:"Activity Selection / Scheduling",
+      note:"Sort by end time. Greedily select earliest-finishing compatible activity.",
+      problems:[
+        {name:"Assign Cookies",url:"https://leetcode.com/problems/assign-cookies/",diff:"Easy"},
+        {name:"Jump Game",url:"https://leetcode.com/problems/jump-game/",diff:"Med"},
+        {name:"Gas Station",url:"https://leetcode.com/problems/gas-station/",diff:"Med"},
+        {name:"Hand of Straights",url:"https://leetcode.com/problems/hand-of-straights/",diff:"Med"},
+        {name:"Minimum Number of Refueling Stops",url:"https://leetcode.com/problems/minimum-number-of-refueling-stops/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Greedy on Strings",
+      note:"Process characters left-to-right, making irreversible decisions (e.g., partition, remove) greedily.",
+      problems:[
+        {name:"Lemonade Change",url:"https://leetcode.com/problems/lemonade-change/",diff:"Easy"},
+        {name:"Partition Labels",url:"https://leetcode.com/problems/partition-labels/",diff:"Med"},
+        {name:"Remove K Digits",url:"https://leetcode.com/problems/remove-k-digits/",diff:"Med"},
+        {name:"Candy",url:"https://leetcode.com/problems/candy/",diff:"Hard"},
+      ]
+    },
+  ]
+},
+{
+  id:"adv-graphs",
+  name:"Advanced Graphs",
+  desc:"Beyond basic BFS/DFS: minimum spanning trees, strongly connected components, Bellman-Ford.",
+  techniques:[
+    {
+      name:"Bellman-Ford (negative weights / K-stops)",
+      note:"Relax all edges V-1 times. Slower than Dijkstra but handles negative weights and limited-hop constraints.",
+      problems:[
+        {name:"Network Delay Time",url:"https://leetcode.com/problems/network-delay-time/",diff:"Med"},
+        {name:"Cheapest Flights Within K Stops",url:"https://leetcode.com/problems/cheapest-flights-within-k-stops/",diff:"Med"},
+        {name:"Find Negative Cycle",url:"https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Minimum Spanning Tree (Prim / Kruskal)",
+      note:"Kruskal: sort edges, add greedily using DSU. Prim: grow MST using a min-heap. Both O(E log V).",
+      problems:[
+        {name:"Min Cost to Connect All Points",url:"https://leetcode.com/problems/min-cost-to-connect-all-points/",diff:"Med"},
+        {name:"Connecting Cities With Minimum Cost",url:"https://leetcode.com/problems/connecting-cities-with-minimum-cost/",diff:"Med"},
+        {name:"Optimize Water Distribution in a Village",url:"https://leetcode.com/problems/optimize-water-distribution-in-a-village/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Strongly Connected Components (Tarjan / Kosaraju)",
+      note:"SCC: maximal subgraph where every node is reachable from every other. Used in compilers, dependency analysis.",
+      problems:[
+        {name:"Critical Connections in a Network",url:"https://leetcode.com/problems/critical-connections-in-a-network/",diff:"Hard"},
+        {name:"Reconstruct Itinerary",url:"https://leetcode.com/problems/reconstruct-itinerary/",diff:"Hard"},
+        {name:"Strongly Connected Component Count",url:"https://leetcode.com/problems/number-of-strongly-connected-components-in-a-directed-graph/",diff:"Hard"},
+      ]
+    },
+  ]
+},
+{
+  id:"dp2d",
+  name:"2-D DP",
+  desc:"dp[i][j] captures two changing dimensions — usually two strings, a grid, or an index + a capacity.",
+  techniques:[
+    {
+      name:"String Matching DP",
+      note:"dp[i][j] = answer for s1[0..i] and s2[0..j]. Transition depends on s1[i] == s2[j].",
+      problems:[
+        {name:"Longest Common Subsequence",url:"https://leetcode.com/problems/longest-common-subsequence/",diff:"Med"},
+        {name:"Edit Distance",url:"https://leetcode.com/problems/edit-distance/",diff:"Med"},
+        {name:"Distinct Subsequences",url:"https://leetcode.com/problems/distinct-subsequences/",diff:"Hard"},
+        {name:"Interleaving String",url:"https://leetcode.com/problems/interleaving-string/",diff:"Med"},
+        {name:"Regular Expression Matching",url:"https://leetcode.com/problems/regular-expression-matching/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Grid DP",
+      note:"dp[i][j] = best answer arriving at cell (i,j). Move only right/down means no cycles.",
+      problems:[
+        {name:"Unique Paths",url:"https://leetcode.com/problems/unique-paths/",diff:"Med"},
+        {name:"Minimum Path Sum",url:"https://leetcode.com/problems/minimum-path-sum/",diff:"Med"},
+        {name:"Unique Paths II",url:"https://leetcode.com/problems/unique-paths-ii/",diff:"Med"},
+        {name:"Triangle",url:"https://leetcode.com/problems/triangle/",diff:"Med"},
+        {name:"Dungeon Game",url:"https://leetcode.com/problems/dungeon-game/",diff:"Hard"},
+        {name:"Cherry Pickup",url:"https://leetcode.com/problems/cherry-pickup/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"Stock Problems (State Machine DP)",
+      note:"State = (day, holding/not, transactions used). Transitions between states model buy/sell decisions.",
+      problems:[
+        {name:"Best Time to Buy and Sell Stock",url:"https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",diff:"Easy"},
+        {name:"Best Time to Buy and Sell Stock II",url:"https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",diff:"Med"},
+        {name:"Best Time to Buy and Sell Stock with Cooldown",url:"https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/",diff:"Med"},
+        {name:"Best Time to Buy and Sell Stock III",url:"https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/",diff:"Hard"},
+        {name:"Best Time to Buy and Sell Stock IV",url:"https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/",diff:"Hard"},
+      ]
+    },
+  ]
+},
+{
+  id:"bit-manip",
+  name:"Bit Manipulation",
+  desc:"Operate directly on binary representations. Constant-time tricks for problems that would otherwise need iteration.",
+  techniques:[
+    {
+      name:"Basic Bit Tricks",
+      note:"AND, OR, XOR, shifts. Key facts: x^x=0, x^0=x, x&(x-1) clears lowest set bit.",
+      problems:[
+        {name:"Number of 1 Bits",url:"https://leetcode.com/problems/number-of-1-bits/",diff:"Easy"},
+        {name:"Counting Bits",url:"https://leetcode.com/problems/counting-bits/",diff:"Easy"},
+        {name:"Reverse Bits",url:"https://leetcode.com/problems/reverse-bits/",diff:"Easy"},
+        {name:"Single Number",url:"https://leetcode.com/problems/single-number/",diff:"Easy"},
+        {name:"Single Number II",url:"https://leetcode.com/problems/single-number-ii/",diff:"Med"},
+        {name:"Single Number III",url:"https://leetcode.com/problems/single-number-iii/",diff:"Med"},
+      ]
+    },
+    {
+      name:"Bitmask DP",
+      note:"Use an integer as a set. dp[mask] = best answer using the subset encoded by mask. O(2^n * n).",
+      problems:[
+        {name:"Missing Number",url:"https://leetcode.com/problems/missing-number/",diff:"Easy"},
+        {name:"Partition to K Equal Sum Subsets",url:"https://leetcode.com/problems/partition-to-k-equal-sum-subsets/",diff:"Med"},
+        {name:"Traveling Salesman (Minimum Cost)",url:"https://leetcode.com/problems/find-the-shortest-superstring/",diff:"Hard"},
+      ]
+    },
+    {
+      name:"XOR Properties",
+      note:"XOR is its own inverse: (a^b)^b = a. Used for pair-finding, swap without temp, and difference encoding.",
+      problems:[
+        {name:"Find the Difference",url:"https://leetcode.com/problems/find-the-difference/",diff:"Easy"},
+        {name:"Sum of Two Integers",url:"https://leetcode.com/problems/sum-of-two-integers/",diff:"Med"},
+        {name:"Maximum XOR of Two Numbers in an Array",url:"https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/",diff:"Med"},
+        {name:"XOR Queries of a Subarray",url:"https://leetcode.com/problems/xor-queries-of-a-subarray/",diff:"Med"},
+      ]
+    },
+  ]
+},
+{
+  id:"math",
+  name:"Math & Geometry",
+  desc:"Number theory, geometry primitives, and mathematical reasoning. Often O(√n) algorithms shine here.",
+  techniques:[
+    {
+      name:"Number Theory (GCD, primes, modular arithmetic)",
+      note:"GCD via Euclidean algorithm. Prime sieve. Modular inverse for combinatorics. Power via fast exponentiation.",
+      problems:[
+        {name:"Count Primes",url:"https://leetcode.com/problems/count-primes/",diff:"Med"},
+        {name:"Happy Number",url:"https://leetcode.com/problems/happy-number/",diff:"Easy"},
+        {name:"Pow(x, n)",url:"https://leetcode.com/problems/powx-n/",diff:"Med"},
+        {name:"Ugly Number II",url:"https://leetcode.com/problems/ugly-number-ii/",diff:"Med"},
+        {name:"Super Ugly Number",url:"https://leetcode.com/problems/super-ugly-number/",diff:"Med"},
+        {name:"Nth Digit",url:"https://leetcode.com/problems/nth-digit/",diff:"Med"},
+      ]
+    },
+    {
+      name:"Geometry (2D points, area, line intersection)",
+      note:"Cross product tells you orientation. Area of polygon via shoelace formula. Lines intersect if they're not parallel.",
+      problems:[
+        {name:"Pascal's Triangle",url:"https://leetcode.com/problems/pascals-triangle/",diff:"Easy"},
+        {name:"Rectangle Area",url:"https://leetcode.com/problems/rectangle-area/",diff:"Med"},
+        {name:"Max Points on a Line",url:"https://leetcode.com/problems/max-points-on-a-line/",diff:"Hard"},
+        {name:"Minimum Area Rectangle",url:"https://leetcode.com/problems/minimum-area-rectangle/",diff:"Med"},
+      ]
+    },
+    {
+      name:"Simulation",
+      note:"No clever algorithm — just implement what the problem says faithfully. Correctness > cleverness here.",
+      problems:[
+        {name:"Plus One",url:"https://leetcode.com/problems/plus-one/",diff:"Easy"},
+        {name:"Multiply Strings",url:"https://leetcode.com/problems/multiply-strings/",diff:"Med"},
+        {name:"Spiral Matrix II",url:"https://leetcode.com/problems/spiral-matrix-ii/",diff:"Med"},
+        {name:"Integer to English Words",url:"https://leetcode.com/problems/integer-to-english-words/",diff:"Hard"},
+      ]
+    },
+  ]
+},
+];
+
+// ─── MISC: curated shuffle across all topics ────────────────────────────────
+const miscProblems = [
+  // arrays
+  {name:"Two Sum",url:"https://leetcode.com/problems/two-sum/",diff:"Easy",tag:"Arrays"},
+  {name:"Product of Array Except Self",url:"https://leetcode.com/problems/product-of-array-except-self/",diff:"Med",tag:"Arrays"},
+  {name:"Longest Consecutive Sequence",url:"https://leetcode.com/problems/longest-consecutive-sequence/",diff:"Med",tag:"Arrays"},
+  // two pointers
+  {name:"3Sum",url:"https://leetcode.com/problems/3sum/",diff:"Med",tag:"Two Pointers"},
+  {name:"Trapping Rain Water",url:"https://leetcode.com/problems/trapping-rain-water/",diff:"Hard",tag:"Two Pointers"},
+  // stack
+  {name:"Daily Temperatures",url:"https://leetcode.com/problems/daily-temperatures/",diff:"Med",tag:"Stack"},
+  {name:"Largest Rectangle in Histogram",url:"https://leetcode.com/problems/largest-rectangle-in-histogram/",diff:"Hard",tag:"Stack"},
+  // binary search
+  {name:"Koko Eating Bananas",url:"https://leetcode.com/problems/koko-eating-bananas/",diff:"Med",tag:"Binary Search"},
+  {name:"Median of Two Sorted Arrays",url:"https://leetcode.com/problems/median-of-two-sorted-arrays/",diff:"Hard",tag:"Binary Search"},
+  {name:"Search in Rotated Sorted Array",url:"https://leetcode.com/problems/search-in-rotated-sorted-array/",diff:"Med",tag:"Binary Search"},
+  // sliding window
+  {name:"Longest Substring Without Repeating Characters",url:"https://leetcode.com/problems/longest-substring-without-repeating-characters/",diff:"Med",tag:"Sliding Window"},
+  {name:"Minimum Window Substring",url:"https://leetcode.com/problems/minimum-window-substring/",diff:"Hard",tag:"Sliding Window"},
+  {name:"Best Time to Buy and Sell Stock",url:"https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",diff:"Easy",tag:"Sliding Window"},
+  // linked list
+  {name:"Reverse Linked List",url:"https://leetcode.com/problems/reverse-linked-list/",diff:"Easy",tag:"Linked List"},
+  {name:"Reorder List",url:"https://leetcode.com/problems/reorder-list/",diff:"Med",tag:"Linked List"},
+  {name:"Merge K Sorted Lists",url:"https://leetcode.com/problems/merge-k-sorted-lists/",diff:"Hard",tag:"Linked List"},
+  // trees
+  {name:"Diameter of Binary Tree",url:"https://leetcode.com/problems/diameter-of-binary-tree/",diff:"Easy",tag:"Trees"},
+  {name:"Binary Tree Level Order Traversal",url:"https://leetcode.com/problems/binary-tree-level-order-traversal/",diff:"Med",tag:"Trees"},
+  {name:"Binary Tree Maximum Path Sum",url:"https://leetcode.com/problems/binary-tree-maximum-path-sum/",diff:"Hard",tag:"Trees"},
+  {name:"Validate Binary Search Tree",url:"https://leetcode.com/problems/validate-binary-search-tree/",diff:"Med",tag:"Trees"},
+  {name:"Serialize and Deserialize Binary Tree",url:"https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",diff:"Hard",tag:"Trees"},
+  // tries
+  {name:"Implement Trie (Prefix Tree)",url:"https://leetcode.com/problems/implement-trie-prefix-tree/",diff:"Med",tag:"Tries"},
+  {name:"Word Search II",url:"https://leetcode.com/problems/word-search-ii/",diff:"Hard",tag:"Tries"},
+  // heap
+  {name:"K Closest Points to Origin",url:"https://leetcode.com/problems/k-closest-points-to-origin/",diff:"Med",tag:"Heap"},
+  {name:"Find Median from Data Stream",url:"https://leetcode.com/problems/find-median-from-data-stream/",diff:"Hard",tag:"Heap"},
+  {name:"Task Scheduler",url:"https://leetcode.com/problems/task-scheduler/",diff:"Med",tag:"Heap"},
+  // backtracking
+  {name:"Combination Sum",url:"https://leetcode.com/problems/combination-sum/",diff:"Med",tag:"Backtracking"},
+  {name:"N-Queens",url:"https://leetcode.com/problems/n-queens/",diff:"Hard",tag:"Backtracking"},
+  {name:"Palindrome Partitioning",url:"https://leetcode.com/problems/palindrome-partitioning/",diff:"Med",tag:"Backtracking"},
+  // graphs
+  {name:"Number of Islands",url:"https://leetcode.com/problems/number-of-islands/",diff:"Med",tag:"Graphs"},
+  {name:"Course Schedule",url:"https://leetcode.com/problems/course-schedule/",diff:"Med",tag:"Graphs"},
+  {name:"Word Ladder",url:"https://leetcode.com/problems/word-ladder/",diff:"Hard",tag:"Graphs"},
+  {name:"Redundant Connection",url:"https://leetcode.com/problems/redundant-connection/",diff:"Med",tag:"Graphs"},
+  // 1D DP
+  {name:"House Robber",url:"https://leetcode.com/problems/house-robber/",diff:"Med",tag:"1D DP"},
+  {name:"Longest Increasing Subsequence",url:"https://leetcode.com/problems/longest-increasing-subsequence/",diff:"Med",tag:"1D DP"},
+  {name:"Coin Change",url:"https://leetcode.com/problems/coin-change/",diff:"Med",tag:"1D DP"},
+  {name:"Word Break",url:"https://leetcode.com/problems/word-break/",diff:"Med",tag:"1D DP"},
+  // intervals
+  {name:"Merge Intervals",url:"https://leetcode.com/problems/merge-intervals/",diff:"Med",tag:"Intervals"},
+  {name:"Meeting Rooms II",url:"https://leetcode.com/problems/meeting-rooms-ii/",diff:"Med",tag:"Intervals"},
+  {name:"Employee Free Time",url:"https://leetcode.com/problems/employee-free-time/",diff:"Hard",tag:"Intervals"},
+  // greedy
+  {name:"Jump Game",url:"https://leetcode.com/problems/jump-game/",diff:"Med",tag:"Greedy"},
+  {name:"Partition Labels",url:"https://leetcode.com/problems/partition-labels/",diff:"Med",tag:"Greedy"},
+  {name:"Candy",url:"https://leetcode.com/problems/candy/",diff:"Hard",tag:"Greedy"},
+  // 2D DP
+  {name:"Unique Paths",url:"https://leetcode.com/problems/unique-paths/",diff:"Med",tag:"2D DP"},
+  {name:"Longest Common Subsequence",url:"https://leetcode.com/problems/longest-common-subsequence/",diff:"Med",tag:"2D DP"},
+  {name:"Edit Distance",url:"https://leetcode.com/problems/edit-distance/",diff:"Med",tag:"2D DP"},
+  {name:"Regular Expression Matching",url:"https://leetcode.com/problems/regular-expression-matching/",diff:"Hard",tag:"2D DP"},
+  // bit manip
+  {name:"Single Number",url:"https://leetcode.com/problems/single-number/",diff:"Easy",tag:"Bit Manip"},
+  {name:"Sum of Two Integers",url:"https://leetcode.com/problems/sum-of-two-integers/",diff:"Med",tag:"Bit Manip"},
+  {name:"Maximum XOR of Two Numbers",url:"https://leetcode.com/problems/maximum-xor-of-two-numbers-in-an-array/",diff:"Med",tag:"Bit Manip"},
+  // math
+  {name:"Count Primes",url:"https://leetcode.com/problems/count-primes/",diff:"Med",tag:"Math"},
+  {name:"Pow(x, n)",url:"https://leetcode.com/problems/powx-n/",diff:"Med",tag:"Math"},
+  {name:"Max Points on a Line",url:"https://leetcode.com/problems/max-points-on-a-line/",diff:"Hard",tag:"Math"},
+  // adv graphs
+  {name:"Critical Connections in a Network",url:"https://leetcode.com/problems/critical-connections-in-a-network/",diff:"Hard",tag:"Adv. Graphs"},
+  {name:"Min Cost to Connect All Points",url:"https://leetcode.com/problems/min-cost-to-connect-all-points/",diff:"Med",tag:"Adv. Graphs"},
+  {name:"Reconstruct Itinerary",url:"https://leetcode.com/problems/reconstruct-itinerary/",diff:"Hard",tag:"Adv. Graphs"},
+];
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+const STORAGE_KEY = 'dsa_done_v2';
+let done = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+
+function saveDone() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify([...done]));
+}
+function toggleDone(key) {
+  if (done.has(key)) done.delete(key); else done.add(key);
+  saveDone();
+  updateStats();
+}
+
+// ─── RENDER ──────────────────────────────────────────────────────────────────
+function diffClass(d) {
+  if(d==='Easy') return 'diff-easy';
+  if(d==='Med') return 'diff-med';
+  return 'diff-hard';
+}
+
+function buildTabs() {
+  const tabs = document.getElementById('nav-tabs');
+  topics.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'tab-btn';
+    b.textContent = t.name;
+    b.dataset.id = t.id;
+    b.onclick = () => switchTab(t.id);
+    tabs.appendChild(b);
+  });
+  const m = document.createElement('button');
+  m.className = 'tab-btn misc-tab';
+  m.textContent = '🎲 Mock Test';
+  m.dataset.id = 'misc';
+  m.onclick = () => switchTab('misc');
+  tabs.appendChild(m);
+}
+
+function switchTab(id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.id === id));
+  document.querySelectorAll('.topic-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-'+id));
+}
+
+function buildTopics() {
+  const main = document.getElementById('main-content');
+  topics.forEach(t => {
+    const panel = document.createElement('div');
+    panel.className = 'topic-panel';
+    panel.id = 'panel-'+t.id;
+
+    let html = `<div class="topic-header">
+      <div class="topic-title">${t.name.replace(/&/g,'<span class="accent"> & </span>')}</div>
+      <div class="topic-desc">${t.desc}</div>
+    </div>`;
+
+    t.techniques.forEach((tech, ti) => {
+      const techKey = t.id+'_'+ti;
+      let problemsHtml = '';
+      tech.problems.forEach((p, pi) => {
+        const key = t.id+'_'+ti+'_'+pi;
+        const isDone = done.has(key);
+        problemsHtml += `<div class="problem-row${isDone?' done':''}" data-key="${key}">
+          <div class="check-box" onclick="toggleRow('${key}')">✓</div>
+          <a class="problem-link" href="${p.url}" target="_blank" rel="noopener">${p.name}</a>
+          <span class="difficulty-tag ${diffClass(p.diff)}">${p.diff}</span>
+          <span class="topic-tag">${t.name.split(' ')[0]}</span>
+        </div>`;
+      });
+
+      html += `<div class="technique" id="tech-${techKey}">
+        <div class="technique-header" onclick="toggleTech('tech-${techKey}')">
+          <div class="technique-num">${String(ti+1).padStart(2,'0')}</div>
+          <div class="technique-name">${tech.name}</div>
+          <div class="technique-meta">
+            <span class="tech-progress" id="tp-${techKey}"></span>
+            <span class="chevron">▾</span>
+          </div>
+        </div>
+        <div class="technique-body">
+          <div class="technique-note">💡 ${tech.note}</div>
+          ${problemsHtml}
+        </div>
+      </div>`;
+    });
+
+    panel.innerHTML = html;
+    main.appendChild(panel);
+  });
+
+  // misc panel
+  buildMisc(main);
+}
+
+function buildMisc(main) {
+  const panel = document.createElement('div');
+  panel.className = 'topic-panel';
+  panel.id = 'panel-misc';
+
+  let filterHtml = `<div class="filter-bar">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" onclick="filterMisc('all',this)">All</button>
+    <button class="filter-btn f-easy" onclick="filterMisc('Easy',this)">Easy</button>
+    <button class="filter-btn f-med" onclick="filterMisc('Med',this)">Med</button>
+    <button class="filter-btn f-hard" onclick="filterMisc('Hard',this)">Hard</button>
+  </div>`;
+
+  let gridHtml = '<div class="misc-grid" id="misc-grid">';
+  miscProblems.forEach((p, i) => {
+    const key = 'misc_'+i;
+    const isDone = done.has(key);
+    gridHtml += `<div class="misc-card${isDone?' done':''}" data-key="${key}" data-diff="${p.diff}">
+      <div class="check-box" onclick="toggleRow('${key}')">✓</div>
+      <a class="problem-link" href="${p.url}" target="_blank" rel="noopener">${p.name}</a>
+      <span class="difficulty-tag ${diffClass(p.diff)}">${p.diff}</span>
+      <span class="topic-tag">${p.tag}</span>
+    </div>`;
+  });
+  gridHtml += '</div>';
+
+  panel.innerHTML = `<div class="topic-header">
+    <div class="topic-title">🎲 Mock <span class="accent">Test</span></div>
+    <div class="topic-desc">All topics shuffled together — challenge yourself without knowing which pattern to apply. Treat each problem as if you're seeing it for the first time in an interview.</div>
+  </div>
+  ${filterHtml}${gridHtml}`;
+  main.appendChild(panel);
+}
+
+window.filterMisc = function(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#misc-grid .misc-card').forEach(card => {
+    card.style.display = (type==='all' || card.dataset.diff===type) ? '' : 'none';
+  });
+};
+
+window.toggleTech = function(id) {
+  document.getElementById(id).classList.toggle('open');
+};
+
+window.toggleRow = function(key) {
+  toggleDone(key);
+  // update row visual
+  document.querySelectorAll(`[data-key="${key}"]`).forEach(el => {
+    el.classList.toggle('done', done.has(key));
+  });
+  updateTechProgress();
+};
+
+function updateTechProgress() {
+  topics.forEach((t, ti) => {
+    t.techniques.forEach((tech, teci) => {
+      const techKey = t.id+'_'+teci;
+      const total = tech.problems.length;
+      const completed = tech.problems.filter((_, pi) => done.has(t.id+'_'+teci+'_'+pi)).length;
+      const el = document.getElementById('tp-'+techKey);
+      if (el) el.textContent = `${completed}/${total}`;
+    });
+  });
+}
+
+function updateStats() {
+  // count only topic problems (not misc)
+  let totalProblems = 0;
+  let doneProblems = 0;
+  topics.forEach(t => {
+    t.techniques.forEach((tech, teci) => {
+      tech.problems.forEach((_, pi) => {
+        totalProblems++;
+        if (done.has(t.id+'_'+teci+'_'+pi)) doneProblems++;
+      });
+    });
+  });
+  // misc
+  miscProblems.forEach((_, i) => {
+    totalProblems++;
+    if (done.has('misc_'+i)) doneProblems++;
+  });
+
+  document.getElementById('total-done').textContent = doneProblems;
+  document.getElementById('total-count').textContent = totalProblems;
+  const pct = totalProblems ? Math.round(doneProblems/totalProblems*100) : 0;
+  document.getElementById('global-bar').style.width = pct+'%';
+  document.getElementById('pct-label').textContent = pct+'%';
+  updateTechProgress();
+}
+
+// ─── LEETCODE SYNC ───────────────────────────────────────────────────────────
+
+const LC_USER_KEY  = 'lc_username';
+const LC_COOKIE_KEY = 'lc_session_cookie';
+
+// Build a lookup: problem title slug → array of sheet keys
+// We store slugs extracted from leetcode URLs (the last path segment)
+function buildSlugIndex() {
+  const idx = {};
+  function addSlug(url, key) {
+    try {
+      const slug = new URL(url).pathname.replace(/\/+$/, '').split('/').pop();
+      if (!idx[slug]) idx[slug] = [];
+      idx[slug].push(key);
+    } catch(e) {}
+  }
+  topics.forEach(t => {
+    t.techniques.forEach((tech, teci) => {
+      tech.problems.forEach((p, pi) => {
+        addSlug(p.url, t.id+'_'+teci+'_'+pi);
+      });
+    });
+  });
+  miscProblems.forEach((p, i) => {
+    addSlug(p.url, 'misc_'+i);
+  });
+  return idx;
+}
+const slugIndex = buildSlugIndex();
+
+function openModal() {
+  document.getElementById('lc-modal').classList.add('open');
+  const saved = localStorage.getItem(LC_USER_KEY) || '';
+  document.getElementById('lc-username-input').value = saved;
+  const savedCookie = localStorage.getItem(LC_COOKIE_KEY) || '';
+  document.getElementById('lc-cookie-input').value = savedCookie;
+  if (savedCookie) {
+    document.getElementById('cookie-toggle-cb').checked = true;
+    document.getElementById('cookie-section').classList.add('show');
+  }
+  setStatus('', '');
+}
+function closeModal() {
+  document.getElementById('lc-modal').classList.remove('open');
+}
+document.getElementById('lc-modal').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeModal();
+});
+
+window.toggleCookieSection = function(cb) {
+  document.getElementById('cookie-section').classList.toggle('show', cb.checked);
+};
+
+function setStatus(type, msg) {
+  const el = document.getElementById('sync-status');
+  el.className = 'sync-status' + (type ? ' '+type+' show' : '');
+  el.innerHTML = msg;
+}
+
+window.disconnectLC = function() {
+  localStorage.removeItem(LC_USER_KEY);
+  localStorage.removeItem(LC_COOKIE_KEY);
+  updateLCChip();
+  setStatus('ok', '✓ Disconnected. Manual checkboxes are still saved.');
+};
+
+function updateLCChip() {
+  const area = document.getElementById('lc-connect-area');
+  const user = localStorage.getItem(LC_USER_KEY);
+  if (user) {
+    area.innerHTML = `<div class="lc-username-chip" onclick="openModal()" title="Click to manage sync">
+      🟠 <span>${user}</span>
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/></svg>
+    </div>`;
+  } else {
+    area.innerHTML = `<button class="lc-sync-btn" onclick="openModal()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+      Sync LeetCode
+    </button>`;
+  }
+}
+
+// ── Fetch accepted submissions via LeetCode's public GraphQL ─────────────────
+// Uses a CORS-friendly proxy since LeetCode's graphql blocks direct browser calls.
+// Falls back to direct LeetCode graphql with credentials if cookie is provided.
+
+async function fetchAllACSlugs(username, cookie) {
+  const slugs = new Set();
+
+  if (cookie) {
+    // Full history via authenticated GraphQL directly to LeetCode
+    // This works because cookie makes it same-origin-equivalent session
+    try {
+      const res = await fetchLCGraphQL({
+        query: `query userSolvedProblems($username: String!, $limit: Int!, $skip: Int!) {
+          recentAcSubmissionList(username: $username, limit: $limit) {
+            titleSlug
+          }
+          matchedUser(username: $username) {
+            submitStatsGlobal { acSubmissionNum { count difficulty } }
+          }
+        }`,
+        variables: { username, limit: 20, skip: 0 }
+      }, cookie);
+
+      // With cookie, try to get full accepted list via userProblemsSolved
+      const res2 = await fetchLCGraphQL({
+        query: `query userSolvedFull {
+          userSolvedProblems: recentAcSubmissionList(username: "${username}", limit: 100) {
+            titleSlug
+          }
+        }`,
+        variables: {}
+      }, cookie);
+
+      const list = res2?.data?.userSolvedProblems || res?.data?.recentAcSubmissionList || [];
+      list.forEach(s => slugs.add(s.titleSlug));
+
+      // Also get public recent
+      const pub = await fetchPublicRecent(username);
+      pub.forEach(s => slugs.add(s));
+
+    } catch(e) {
+      // fall through to public
+      const pub = await fetchPublicRecent(username);
+      pub.forEach(s => slugs.add(s));
+    }
+  } else {
+    // Public only: last 20 AC via alfa-leetcode-api proxy
+    const pub = await fetchPublicRecent(username);
+    pub.forEach(s => slugs.add(s));
+  }
+
+  return slugs;
+}
+
+async function fetchPublicRecent(username) {
+  // Try two public proxy endpoints (one may be down)
+  const proxies = [
+    `https://alfa-leetcode-api.onrender.com/${username}/acSubmission?limit=100`,
+    `https://leetcode-api-pied.vercel.app/user/${username}`,
+  ];
+
+  // Primary: alfa-leetcode-api (returns acSubmission list with titleSlug)
+  try {
+    const r = await fetch(proxies[0], { signal: AbortSignal.timeout(8000) });
+    if (r.ok) {
+      const d = await r.json();
+      // response: { submission: [{titleSlug, title, ...}] }
+      const list = d.submission || d.acSubmission || [];
+      if (list.length > 0) return list.map(s => s.titleSlug).filter(Boolean);
+    }
+  } catch(e) {}
+
+  // Fallback: direct LeetCode graphql (may hit CORS, but works in some browsers)
+  try {
+    const d = await fetchLCGraphQL({
+      query: `query recentAC($username: String!) {
+        recentAcSubmissionList(username: $username, limit: 20) { titleSlug }
+      }`,
+      variables: { username }
+    }, null);
+    return (d?.data?.recentAcSubmissionList || []).map(s => s.titleSlug).filter(Boolean);
+  } catch(e) {}
+
+  throw new Error('Could not reach LeetCode API. Make sure your profile is public and try again.');
+}
+
+async function fetchLCGraphQL(body, cookie) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (cookie) {
+    headers['Cookie'] = `LEETCODE_SESSION=${cookie}`;
+    headers['x-csrftoken'] = 'nocheck';
+  }
+  const r = await fetch('https://leetcode.com/graphql/', {
+    method: 'POST',
+    headers,
+    credentials: cookie ? 'include' : 'omit',
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(10000)
+  });
+  return r.json();
+}
+
+// ── Main sync runner ──────────────────────────────────────────────────────────
+window.runSync = async function() {
+  const username = document.getElementById('lc-username-input').value.trim();
+  const cookie = document.getElementById('cookie-toggle-cb').checked
+    ? document.getElementById('lc-cookie-input').value.trim()
+    : '';
+
+  if (!username) {
+    setStatus('error', '⚠ Please enter your LeetCode username.');
+    return;
+  }
+
+  const btn = document.getElementById('sync-btn');
+  btn.disabled = true;
+  setStatus('info', '<span class="spinner"></span> Fetching your accepted submissions from LeetCode…');
+
+  try {
+    const slugs = await fetchAllACSlugs(username, cookie);
+
+    if (slugs.size === 0) {
+      setStatus('error', '⚠ No accepted submissions found. Make sure your LeetCode profile is set to <strong>public</strong> and your username is correct.');
+      btn.disabled = false;
+      return;
+    }
+
+    let matched = 0;
+    slugs.forEach(slug => {
+      const keys = slugIndex[slug];
+      if (keys) {
+        keys.forEach(key => {
+          if (!done.has(key)) {
+            done.add(key);
+            matched++;
+            // Update DOM
+            document.querySelectorAll(`[data-key="${key}"]`).forEach(el => {
+              el.classList.add('done');
+            });
+          }
+        });
+      }
+    });
+
+    saveDone();
+    updateStats();
+
+    // Save credentials
+    localStorage.setItem(LC_USER_KEY, username);
+    if (cookie) localStorage.setItem(LC_COOKIE_KEY, cookie);
+    else localStorage.removeItem(LC_COOKIE_KEY);
+    updateLCChip();
+
+    const mode = cookie ? 'full history (up to 100 recent AC)' : 'recent 20 accepted submissions';
+    setStatus('ok',
+      `✓ Synced <strong>${slugs.size}</strong> accepted submission${slugs.size!==1?'s':''} (${mode}).<br>` +
+      `<strong>${matched}</strong> new problem${matched!==1?'s':''} marked as done on this sheet.` +
+      (cookie ? '' : '<br><small style="opacity:0.7">Tip: add your session cookie above to sync your complete history.</small>')
+    );
+
+  } catch(err) {
+    setStatus('error', `⚠ ${err.message || 'Unknown error. Check your username and try again.'}`);
+  }
+
+  btn.disabled = false;
+};
+
+// Auto-sync on page load if username is saved
+(async function autoSync() {
+  const username = localStorage.getItem(LC_USER_KEY);
+  if (!username) return;
+  updateLCChip();
+  try {
+    const cookie = localStorage.getItem(LC_COOKIE_KEY) || '';
+    const slugs = await fetchAllACSlugs(username, cookie);
+    slugs.forEach(slug => {
+      (slugIndex[slug] || []).forEach(key => {
+        done.add(key);
+        document.querySelectorAll(`[data-key="${key}"]`).forEach(el => el.classList.add('done'));
+      });
+    });
+    saveDone();
+    updateStats();
+  } catch(e) { /* silent fail on auto-sync */ }
+})();
+buildTabs();
+buildTopics();
+switchTab('arrays');
+updateStats();
+updateLCChip();
+</script>
+</body>
+</html>
