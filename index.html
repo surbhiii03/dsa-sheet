@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DSA  Sheet</title>
+<title>DSA Sheet</title>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -22,467 +22,287 @@
     --done-bg: rgba(74,222,128,0.08);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Syne', sans-serif;
-    min-height: 100vh;
-  }
+  body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; min-height: 100vh; }
+
   /* HEADER */
   header {
     background: linear-gradient(135deg, #0a0a0f 0%, #12102a 50%, #0a0a0f 100%);
     border-bottom: 1px solid var(--border);
-    padding: 2rem 2rem 1.5rem;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    padding: 1.25rem 2rem 0;
+    position: sticky; top: 0; z-index: 100;
     backdrop-filter: blur(20px);
   }
   .header-inner {
-    max-width: 1400px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
+    max-width: 1400px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; flex-wrap: wrap; padding-bottom: 1.25rem;
   }
   .logo { display: flex; align-items: center; gap: 0.75rem; }
   .logo-icon {
-    width: 40px; height: 40px;
+    width: 38px; height: 38px;
     background: linear-gradient(135deg, var(--accent), var(--accent2));
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.2rem; font-weight: 800; color: white;
+    border-radius: 10px; display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; font-weight: 800; color: white;
   }
-  h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+  h1 { font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; }
   h1 span { color: var(--accent); }
-  .stats-bar {
-    display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap;
-  }
+
+  .header-right { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+
+  /* STATS */
+  .stats-bar { display: flex; gap: 1.25rem; align-items: center; }
   .stat { text-align: center; }
-  .stat-val { font-size: 1.3rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
-  .stat-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
-  .progress-bar-wrap {
-    width: 200px;
-    height: 6px;
-    background: var(--border);
-    border-radius: 99px;
-    overflow: hidden;
-  }
+  .stat-val { font-size: 1.2rem; font-weight: 800; font-family: 'JetBrains Mono', monospace; }
+  .stat-label { font-size: 0.62rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .progress-bar-wrap { width: 160px; height: 5px; background: var(--border); border-radius: 99px; overflow: hidden; }
   .progress-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    border-radius: 99px;
-    transition: width 0.5s ease;
+    height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px; transition: width 0.5s ease; width: 0%;
   }
+  .pct-label { text-align: right; font-size: 0.62rem; color: var(--muted); margin-top: 2px; }
+
+  /* SYNC BUTTON — always visible, purely optional */
+  .lc-sync-btn {
+    display: flex; align-items: center; gap: 0.45rem;
+    background: linear-gradient(135deg, #f89f1b, #f0591a);
+    border: none; border-radius: 9px; color: white;
+    font-family: 'Syne', sans-serif; font-size: 0.78rem; font-weight: 700;
+    padding: 0.45rem 0.9rem; cursor: pointer;
+    transition: opacity 0.2s, transform 0.15s; white-space: nowrap;
+  }
+  .lc-sync-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+  .lc-connected-chip {
+    display: flex; align-items: center; gap: 0.4rem;
+    background: rgba(248,159,27,0.1); border: 1px solid rgba(248,159,27,0.25);
+    border-radius: 8px; padding: 0.32rem 0.65rem;
+    font-size: 0.73rem; font-weight: 600; color: #f89f1b;
+    cursor: pointer; transition: background 0.15s;
+  }
+  .lc-connected-chip:hover { background: rgba(248,159,27,0.18); }
+  .lc-connected-chip .chip-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #4ade80; flex-shrink: 0;
+    box-shadow: 0 0 4px #4ade80;
+  }
+
   /* NAV TABS */
   .nav-tabs {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 1.2rem 2rem 0;
-    display: flex;
-    gap: 0.4rem;
-    flex-wrap: wrap;
-    overflow-x: auto;
+    max-width: 1400px; margin: 0 auto;
+    padding: 0 2rem; display: flex; gap: 0.35rem; flex-wrap: nowrap;
+    overflow-x: auto; padding-bottom: 0;
+    scrollbar-width: none;
   }
+  .nav-tabs::-webkit-scrollbar { display: none; }
   .tab-btn {
-    background: none;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    padding: 0.45rem 1rem;
-    border-radius: 8px;
-    cursor: pointer;
-    font-family: 'Syne', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 600;
-    white-space: nowrap;
-    transition: all 0.2s;
-    letter-spacing: 0.02em;
+    background: none; border: none; border-bottom: 2px solid transparent;
+    color: var(--muted); padding: 0.65rem 0.85rem;
+    cursor: pointer; font-family: 'Syne', sans-serif;
+    font-size: 0.76rem; font-weight: 600; white-space: nowrap;
+    transition: all 0.2s; letter-spacing: 0.02em;
+    border-radius: 0; flex-shrink: 0;
   }
-  .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
-  .tab-btn.active {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: white;
-  }
-  .tab-btn.misc-tab.active {
-    background: var(--accent3);
-    border-color: var(--accent3);
-  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent2); border-bottom-color: var(--accent2); }
+  .tab-btn.misc-tab.active { color: var(--accent3); border-bottom-color: var(--accent3); }
+
   /* MAIN */
-  main {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 2rem;
-  }
+  main { max-width: 1400px; margin: 0 auto; padding: 2rem; }
   .topic-panel { display: none; }
   .topic-panel.active { display: block; }
+
   /* TOPIC HEADER */
-  .topic-header {
-    margin-bottom: 2rem;
-  }
-  .topic-title {
-    font-size: 2rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    margin-bottom: 0.4rem;
-  }
+  .topic-header { margin-bottom: 2rem; }
+  .topic-title { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 0.35rem; }
   .topic-title .accent { color: var(--accent2); }
-  .topic-desc {
-    color: var(--muted);
-    font-size: 0.9rem;
-    line-height: 1.6;
-    max-width: 680px;
-  }
-  /* TECHNIQUE BLOCK */
-  .technique {
-    margin-bottom: 2.5rem;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    overflow: hidden;
-    transition: border-color 0.2s;
-  }
-  .technique:hover { border-color: #3a3a5a; }
+  .topic-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.6; max-width: 680px; }
+
+  /* TECHNIQUE */
+  .technique { margin-bottom: 2rem; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: border-color 0.2s; }
+  .technique:hover { border-color: #363650; }
   .technique-header {
-    padding: 1rem 1.4rem;
-    background: var(--surface);
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    cursor: pointer;
-    user-select: none;
+    padding: 0.9rem 1.3rem; background: var(--surface);
+    display: flex; align-items: center; gap: 0.9rem;
+    cursor: pointer; user-select: none;
   }
   .technique-num {
-    width: 28px; height: 28px;
-    background: linear-gradient(135deg, var(--accent), #9b7ef8);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.75rem;
-    font-weight: 800;
-    color: white;
-    flex-shrink: 0;
+    width: 26px; height: 26px; background: linear-gradient(135deg, var(--accent), #9b7ef8);
+    border-radius: 7px; display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 800; color: white; flex-shrink: 0;
     font-family: 'JetBrains Mono', monospace;
   }
-  .technique-name {
-    font-size: 1rem;
-    font-weight: 700;
-  }
-  .technique-meta {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-  .tech-progress {
-    font-size: 0.72rem;
-    color: var(--muted);
-    font-family: 'JetBrains Mono', monospace;
-  }
-  .chevron {
-    color: var(--muted);
-    transition: transform 0.2s;
-    font-size: 0.8rem;
-  }
+  .technique-name { font-size: 0.95rem; font-weight: 700; }
+  .technique-meta { margin-left: auto; display: flex; align-items: center; gap: 0.7rem; }
+  .tech-progress { font-size: 0.7rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+  .chevron { color: var(--muted); transition: transform 0.2s; font-size: 0.75rem; }
   .technique.open .chevron { transform: rotate(180deg); }
-  .technique-body {
-    display: none;
-    padding: 0 0 1rem;
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-  }
+  .technique-body { display: none; padding: 0 0 0.75rem; background: var(--surface); border-top: 1px solid var(--border); }
   .technique.open .technique-body { display: block; }
-  .technique-note {
-    padding: 0.85rem 1.4rem 0.4rem;
-    font-size: 0.82rem;
-    color: #8b9db8;
-    line-height: 1.6;
-    font-style: italic;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 0.5rem;
-  }
+  .technique-note { padding: 0.75rem 1.3rem 0.4rem; font-size: 0.8rem; color: #8b9db8; line-height: 1.6; font-style: italic; border-bottom: 1px solid var(--border); margin-bottom: 0.35rem; }
+
   /* PROBLEM ROW */
   .problem-row {
-    display: grid;
-    grid-template-columns: 28px 1fr auto auto;
-    align-items: center;
-    gap: 0.75rem;
-    padding: 0.6rem 1.4rem;
-    border-bottom: 1px solid rgba(42,42,58,0.5);
-    transition: background 0.15s;
+    display: grid; grid-template-columns: 26px 1fr auto auto;
+    align-items: center; gap: 0.7rem; padding: 0.55rem 1.3rem;
+    border-bottom: 1px solid rgba(42,42,58,0.5); transition: background 0.15s;
   }
   .problem-row:last-child { border-bottom: none; }
   .problem-row:hover { background: rgba(124,106,247,0.04); }
   .problem-row.done { background: var(--done-bg); }
   .check-box {
-    width: 18px; height: 18px;
-    border: 2px solid var(--border);
-    border-radius: 5px;
-    cursor: pointer;
+    width: 17px; height: 17px; border: 2px solid var(--border);
+    border-radius: 5px; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-    transition: all 0.15s;
-    font-size: 0.65rem;
-    color: transparent;
+    flex-shrink: 0; transition: all 0.15s; font-size: 0.6rem; color: transparent;
   }
   .check-box:hover { border-color: var(--accent2); }
-  .problem-row.done .check-box {
-    background: var(--easy);
-    border-color: var(--easy);
-    color: #0a0a0f;
-  }
-  .problem-link {
-    font-size: 0.85rem;
-    color: var(--text);
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.15s;
-  }
+  .problem-row.done .check-box { background: var(--easy); border-color: var(--easy); color: #0a0a0f; }
+  .problem-link { font-size: 0.83rem; color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.15s; }
   .problem-link:hover { color: var(--accent2); }
   .problem-row.done .problem-link { text-decoration: line-through; color: var(--muted); }
-  .difficulty-tag {
-    font-size: 0.65rem;
-    font-weight: 700;
-    padding: 0.2rem 0.55rem;
-    border-radius: 99px;
-    letter-spacing: 0.08em;
-    font-family: 'JetBrains Mono', monospace;
-  }
+  .difficulty-tag { font-size: 0.63rem; font-weight: 700; padding: 0.18rem 0.5rem; border-radius: 99px; letter-spacing: 0.08em; font-family: 'JetBrains Mono', monospace; }
   .diff-easy { background: rgba(74,222,128,0.12); color: var(--easy); }
-  .diff-med { background: rgba(251,191,36,0.12); color: var(--med); }
+  .diff-med  { background: rgba(251,191,36,0.12); color: var(--med); }
   .diff-hard { background: rgba(248,113,113,0.12); color: var(--hard); }
-  .topic-tag {
-    font-size: 0.62rem;
-    padding: 0.18rem 0.5rem;
-    border-radius: 6px;
-    background: var(--surface2);
-    color: var(--muted);
-    font-family: 'JetBrains Mono', monospace;
-    white-space: nowrap;
-  }
+  .topic-tag { font-size: 0.6rem; padding: 0.16rem 0.45rem; border-radius: 5px; background: var(--surface2); color: var(--muted); font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+
   /* MISC */
-  .misc-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 1rem;
-  }
+  .misc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0.85rem; }
   .misc-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1rem 1.2rem;
-    display: grid;
-    grid-template-columns: 28px 1fr auto auto;
-    align-items: center;
-    gap: 0.65rem;
-    transition: border-color 0.2s, transform 0.15s;
-    cursor: pointer;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+    padding: 0.85rem 1.1rem; display: grid; grid-template-columns: 26px 1fr auto auto;
+    align-items: center; gap: 0.6rem; transition: border-color 0.2s, transform 0.15s;
   }
   .misc-card:hover { border-color: var(--accent); transform: translateY(-1px); }
   .misc-card.done { background: var(--done-bg); }
+
   /* FILTER BAR */
-  .filter-bar {
-    display: flex;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .filter-label { font-size: 0.75rem; color: var(--muted); margin-right: 0.25rem; }
+  .filter-bar { display: flex; gap: 0.45rem; margin-bottom: 1.5rem; flex-wrap: wrap; align-items: center; }
+  .filter-label { font-size: 0.73rem; color: var(--muted); margin-right: 0.2rem; }
   .filter-btn {
-    background: none;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    padding: 0.3rem 0.8rem;
-    border-radius: 99px;
-    cursor: pointer;
-    font-size: 0.72rem;
-    font-family: 'Syne', sans-serif;
-    font-weight: 600;
-    transition: all 0.15s;
+    background: none; border: 1px solid var(--border); color: var(--muted);
+    padding: 0.28rem 0.75rem; border-radius: 99px; cursor: pointer;
+    font-size: 0.7rem; font-family: 'Syne', sans-serif; font-weight: 600; transition: all 0.15s;
   }
   .filter-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
   .filter-btn.f-easy.active { background: rgba(74,222,128,0.15); border-color: var(--easy); color: var(--easy); }
-  .filter-btn.f-med.active { background: rgba(251,191,36,0.15); border-color: var(--med); color: var(--med); }
+  .filter-btn.f-med.active  { background: rgba(251,191,36,0.15);  border-color: var(--med);  color: var(--med); }
   .filter-btn.f-hard.active { background: rgba(248,113,113,0.15); border-color: var(--hard); color: var(--hard); }
-  /* scroll */
-  ::-webkit-scrollbar { width: 6px; height: 6px; }
-  ::-webkit-scrollbar-track { background: var(--bg); }
-  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
-
-  /* ── LEETCODE SYNC BUTTON ── */
-  .lc-sync-btn {
-    display: flex; align-items: center; gap: 0.5rem;
-    background: linear-gradient(135deg, #f89f1b, #f0591a);
-    border: none; border-radius: 10px;
-    color: white; font-family: 'Syne', sans-serif;
-    font-size: 0.8rem; font-weight: 700;
-    padding: 0.5rem 1rem; cursor: pointer;
-    transition: opacity 0.2s, transform 0.15s;
-    white-space: nowrap; letter-spacing: 0.02em;
-  }
-  .lc-sync-btn:hover { opacity: 0.88; transform: translateY(-1px); }
-  .lc-sync-btn svg { flex-shrink: 0; }
-  .lc-sync-btn.syncing { opacity: 0.6; pointer-events: none; }
-  .lc-username-chip {
-    display: flex; align-items: center; gap: 0.4rem;
-    background: rgba(248,159,27,0.12); border: 1px solid rgba(248,159,27,0.3);
-    border-radius: 8px; padding: 0.35rem 0.7rem;
-    font-size: 0.75rem; font-weight: 600; color: #f89f1b;
-    cursor: pointer; transition: background 0.15s;
-  }
-  .lc-username-chip:hover { background: rgba(248,159,27,0.2); }
 
   /* ── MODAL ── */
   .modal-overlay {
     position: fixed; inset: 0;
-    background: rgba(0,0,0,0.75);
-    backdrop-filter: blur(8px);
-    z-index: 1000;
-    display: none; align-items: center; justify-content: center;
-    padding: 1rem;
+    background: rgba(0,0,0,0.72); backdrop-filter: blur(10px);
+    z-index: 1000; display: none; align-items: center; justify-content: center; padding: 1rem;
   }
   .modal-overlay.open { display: flex; }
   .modal {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 2rem;
-    width: 100%; max-width: 480px;
-    position: relative;
-    animation: modalIn 0.25s ease;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    padding: 2rem; width: 100%; max-width: 460px; position: relative;
+    animation: modalIn 0.22s ease;
   }
   @keyframes modalIn {
-    from { opacity: 0; transform: scale(0.95) translateY(8px); }
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
     to   { opacity: 1; transform: scale(1) translateY(0); }
   }
   .modal-close {
-    position: absolute; top: 1rem; right: 1rem;
-    background: none; border: none; color: var(--muted);
-    font-size: 1.2rem; cursor: pointer; line-height: 1;
+    position: absolute; top: 0.9rem; right: 0.9rem;
+    background: none; border: none; color: var(--muted); font-size: 1.1rem; cursor: pointer;
     width: 28px; height: 28px; display: flex; align-items: center; justify-content: center;
-    border-radius: 6px; transition: background 0.15s, color 0.15s;
+    border-radius: 6px; transition: background 0.15s, color 0.15s; line-height: 1;
   }
   .modal-close:hover { background: var(--border); color: var(--text); }
-  .modal-logo {
-    width: 48px; height: 48px; border-radius: 12px;
-    background: linear-gradient(135deg, #f89f1b, #f0591a);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.4rem; margin-bottom: 1.2rem;
-  }
-  .modal h2 { font-size: 1.3rem; font-weight: 800; margin-bottom: 0.35rem; }
-  .modal-sub { font-size: 0.82rem; color: var(--muted); line-height: 1.55; margin-bottom: 1.5rem; }
-  .modal-section { margin-bottom: 1.25rem; }
-  .modal-label {
-    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
-    text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem;
-  }
+  .modal-icon { font-size: 2rem; margin-bottom: 0.9rem; }
+  .modal h2 { font-size: 1.25rem; font-weight: 800; margin-bottom: 0.3rem; }
+  .modal-sub { font-size: 0.8rem; color: var(--muted); line-height: 1.55; margin-bottom: 1.5rem; }
+  .modal-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.4rem; display: block; }
   .modal-input {
     width: 100%; background: var(--surface2); border: 1px solid var(--border);
-    border-radius: 10px; padding: 0.65rem 0.9rem;
-    color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
-    outline: none; transition: border-color 0.15s;
+    border-radius: 9px; padding: 0.6rem 0.85rem;
+    color: var(--text); font-family: 'JetBrains Mono', monospace; font-size: 0.83rem;
+    outline: none; transition: border-color 0.15s; margin-bottom: 0.35rem;
   }
   .modal-input:focus { border-color: var(--accent); }
   .modal-input::placeholder { color: var(--muted); }
-  .modal-hint {
-    font-size: 0.72rem; color: var(--muted); margin-top: 0.4rem; line-height: 1.5;
-  }
+  .modal-hint { font-size: 0.7rem; color: var(--muted); line-height: 1.5; margin-bottom: 1rem; }
   .modal-hint a { color: var(--accent2); text-decoration: none; }
   .modal-hint a:hover { text-decoration: underline; }
-  .modal-divider {
-    display: flex; align-items: center; gap: 0.75rem;
-    color: var(--muted); font-size: 0.72rem; margin: 1rem 0;
-  }
-  .modal-divider::before, .modal-divider::after {
-    content: ''; flex: 1; height: 1px; background: var(--border);
-  }
+  .modal-hint code { background: var(--surface2); padding: 0.1em 0.3em; border-radius: 4px; font-size: 0.85em; }
+  .modal-divider { display: flex; align-items: center; gap: 0.6rem; color: var(--muted); font-size: 0.68rem; margin: 0.75rem 0; }
+  .modal-divider::before, .modal-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .cookie-row { display: flex; align-items: flex-start; gap: 0.55rem; margin-bottom: 0.75rem; cursor: pointer; }
+  .cookie-row input[type="checkbox"] { margin-top: 2px; accent-color: var(--accent); width: 14px; height: 14px; flex-shrink: 0; cursor: pointer; }
+  .cookie-row span { font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+  .cookie-fields { display: none; }
+  .cookie-fields.show { display: block; }
   .modal-btn {
-    width: 100%; padding: 0.75rem;
-    border-radius: 12px; border: none;
-    font-family: 'Syne', sans-serif; font-size: 0.9rem; font-weight: 700;
-    cursor: pointer; transition: opacity 0.2s, transform 0.15s;
+    width: 100%; padding: 0.7rem; border-radius: 11px; border: none;
+    font-family: 'Syne', sans-serif; font-size: 0.88rem; font-weight: 700;
+    cursor: pointer; transition: opacity 0.2s, transform 0.15s; margin-top: 0.5rem;
   }
-  .modal-btn:hover { opacity: 0.88; transform: translateY(-1px); }
-  .modal-btn.primary {
-    background: linear-gradient(135deg, #f89f1b, #f0591a); color: white;
-  }
-  .modal-btn.secondary {
-    background: var(--surface2); color: var(--text); border: 1px solid var(--border);
-    margin-top: 0.6rem;
-  }
-  .modal-btn:disabled { opacity: 0.45; pointer-events: none; }
+  .modal-btn:hover:not(:disabled) { opacity: 0.86; transform: translateY(-1px); }
+  .modal-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .modal-btn.primary { background: linear-gradient(135deg, #f89f1b, #f0591a); color: white; }
+  .modal-btn.ghost { background: var(--surface2); color: var(--muted); border: 1px solid var(--border); font-size: 0.78rem; }
+  .modal-btn.ghost:hover:not(:disabled) { color: var(--hard); border-color: var(--hard); }
   .sync-status {
-    margin-top: 1rem; padding: 0.75rem 1rem;
-    border-radius: 10px; font-size: 0.82rem; line-height: 1.5;
-    display: none;
+    margin-top: 0.85rem; padding: 0.7rem 0.9rem; border-radius: 9px;
+    font-size: 0.8rem; line-height: 1.5; display: none;
   }
+  .sync-status.show { display: block; }
   .sync-status.info  { background: rgba(124,106,247,0.1); color: #a89cf7; border: 1px solid rgba(124,106,247,0.2); }
-  .sync-status.ok    { background: rgba(74,222,128,0.1); color: var(--easy); border: 1px solid rgba(74,222,128,0.2); }
+  .sync-status.ok    { background: rgba(74,222,128,0.1);  color: var(--easy); border: 1px solid rgba(74,222,128,0.2); }
   .sync-status.error { background: rgba(248,113,113,0.1); color: var(--hard); border: 1px solid rgba(248,113,113,0.2); }
-  .sync-status.show  { display: block; }
-  .spinner {
-    display: inline-block; width: 12px; height: 12px;
-    border: 2px solid currentColor; border-right-color: transparent;
-    border-radius: 50%; animation: spin 0.6s linear infinite;
-    vertical-align: middle; margin-right: 6px;
-  }
+  .spinner { display: inline-block; width: 11px; height: 11px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.6s linear infinite; vertical-align: middle; margin-right: 5px; }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .cookie-toggle {
-    display: flex; align-items: center; gap: 0.6rem;
-    cursor: pointer; user-select: none; margin-bottom: 0.75rem;
-  }
-  .cookie-toggle input { accent-color: var(--accent); width: 14px; height: 14px; cursor: pointer; }
-  .cookie-toggle span { font-size: 0.8rem; color: var(--muted); }
-  .cookie-section { display: none; }
-  .cookie-section.show { display: block; }
 
-  @media (max-width: 600px) {
-    header { padding: 1rem; }
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media (max-width: 640px) {
+    header { padding: 1rem 1rem 0; }
     main { padding: 1rem; }
     .topic-title { font-size: 1.4rem; }
     .problem-row { grid-template-columns: 24px 1fr auto; }
     .topic-tag { display: none; }
     .misc-grid { grid-template-columns: 1fr; }
+    .progress-bar-wrap { width: 120px; }
   }
 </style>
 </head>
 <body>
 
-<!-- ── LEETCODE SYNC MODAL ── -->
-<div class="modal-overlay" id="lc-modal">
+<!-- ── SYNC MODAL: only shown when user clicks the button ── -->
+<div class="modal-overlay" id="lc-modal" role="dialog" aria-modal="true" aria-label="LeetCode Sync">
   <div class="modal">
-    <button class="modal-close" onclick="closeModal()">✕</button>
-    <div class="modal-logo">🟠</div>
-    <h2>Sync with LeetCode</h2>
-    <p class="modal-sub">Enter your LeetCode username to auto-mark problems you've already solved. Your progress will sync every time you open the sheet.</p>
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <div class="modal-icon">🟠</div>
+    <h2>Connect LeetCode</h2>
+    <p class="modal-sub">Optionally link your LeetCode account to auto-mark problems you've already solved. The sheet works perfectly without this — it's just a convenience.</p>
 
-    <div class="modal-section">
-      <div class="modal-label">LeetCode Username</div>
-      <input class="modal-input" id="lc-username-input" type="text" placeholder="e.g. neal_wu" autocomplete="off" spellcheck="false" />
-      <div class="modal-hint">Used to fetch your public accepted submissions. Your profile must be public on LeetCode.</div>
-    </div>
+    <label class="modal-label" for="lc-user-input">Your LeetCode Username</label>
+    <input class="modal-input" id="lc-user-input" type="text" placeholder="e.g. neal_wu" autocomplete="off" spellcheck="false" />
+    <div class="modal-hint">Your LeetCode profile must be set to <strong>Public</strong>. This fetches your recent accepted submissions — no password needed.</div>
 
-    <div class="modal-divider">optional — full history sync</div>
+    <div class="modal-divider">optional: sync full history</div>
 
-    <label class="cookie-toggle">
-      <input type="checkbox" id="cookie-toggle-cb" onchange="toggleCookieSection(this)" />
-      <span>I want to sync my complete submission history (requires session cookie)</span>
+    <label class="cookie-row">
+      <input type="checkbox" id="cookie-cb" onchange="document.getElementById('cookie-fields').classList.toggle('show',this.checked)" />
+      <span>Include session cookie for complete history (last 100 AC instead of last 20)</span>
     </label>
-
-    <div class="cookie-section" id="cookie-section">
-      <div class="modal-label">LEETCODE_SESSION cookie</div>
-      <input class="modal-input" id="lc-cookie-input" type="password" placeholder="Paste your LEETCODE_SESSION value here" autocomplete="off" />
+    <div class="cookie-fields" id="cookie-fields">
+      <label class="modal-label" for="lc-cookie-input">LEETCODE_SESSION Cookie Value</label>
+      <input class="modal-input" id="lc-cookie-input" type="password" placeholder="Paste cookie value here" autocomplete="off" />
       <div class="modal-hint">
-        To get this: open <a href="https://leetcode.com" target="_blank">leetcode.com</a> → F12 → Application → Cookies → copy <code>LEETCODE_SESSION</code>.<br>
-        <strong>This is stored only in your browser's localStorage and never sent anywhere except LeetCode's own servers.</strong>
+        Get it: open <a href="https://leetcode.com" target="_blank" rel="noopener">leetcode.com</a> → F12 → Application → Cookies → copy <code>LEETCODE_SESSION</code>.<br>
+        Stored only in your browser. Never sent anywhere except LeetCode's servers.
       </div>
     </div>
 
     <div class="sync-status" id="sync-status"></div>
-
     <button class="modal-btn primary" id="sync-btn" onclick="runSync()">⚡ Sync Now</button>
-    <button class="modal-btn secondary" onclick="disconnectLC()">Disconnect LeetCode</button>
+    <button class="modal-btn ghost" id="disconnect-btn" style="display:none" onclick="disconnectLC()">Disconnect LeetCode</button>
   </div>
 </div>
 
@@ -490,28 +310,29 @@
   <div class="header-inner">
     <div class="logo">
       <div class="logo-icon">∑</div>
-      <h1>DSA <span></span> Sheet</h1>
+      <h1>DSA <span</span> Sheet</h1>
     </div>
-    <div class="stats-bar">
-      <div id="lc-connect-area">
+    <div class="header-right">
+      <!-- Sync button: purely optional, no login, no obligation -->
+      <div id="lc-area">
         <button class="lc-sync-btn" onclick="openModal()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
           Sync LeetCode
         </button>
       </div>
-      <div class="stat">
-        <div class="stat-val" id="total-done" style="color:var(--easy)">0</div>
-        <div class="stat-label">Solved</div>
-      </div>
-      <div class="stat">
-        <div class="stat-val" id="total-count" style="color:var(--accent)">0</div>
-        <div class="stat-label">Total</div>
-      </div>
-      <div>
-        <div class="progress-bar-wrap">
-          <div class="progress-bar-fill" id="global-bar" style="width:0%"></div>
+      <div class="stats-bar">
+        <div class="stat">
+          <div class="stat-val" id="stat-done" style="color:var(--easy)">0</div>
+          <div class="stat-label">Done</div>
         </div>
-        <div style="text-align:right;font-size:0.65rem;color:var(--muted);margin-top:3px" id="pct-label">0%</div>
+        <div class="stat">
+          <div class="stat-val" id="stat-total" style="color:var(--accent)">0</div>
+          <div class="stat-label">Total</div>
+        </div>
+        <div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="prog-bar"></div></div>
+          <div class="pct-label" id="pct-label">0%</div>
+        </div>
       </div>
     </div>
   </div>
@@ -521,7 +342,11 @@
 <main id="main-content"></main>
 
 <script>
-// ─── DATA ───────────────────────────────────────────────────────────────────
+'use strict';
+
+// ═══════════════════════════════════════════════════════════════
+//  DATA — topics & miscProblems injected here
+// ═══════════════════════════════════════════════════════════════
 const topics = [
 {
   id:"arrays",
@@ -1327,464 +1152,366 @@ const miscProblems = [
   {name:"Reconstruct Itinerary",url:"https://leetcode.com/problems/reconstruct-itinerary/",diff:"Hard",tag:"Adv. Graphs"},
 ];
 
-// ─── STATE ───────────────────────────────────────────────────────────────────
-const STORAGE_KEY = 'dsa_done_v2';
-let done = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+// ═══════════════════════════════════════════════════════════════
+//  STATE  — persisted in localStorage, no server needed
+// ═══════════════════════════════════════════════════════════════
+const DONE_KEY = 'dsa_done_v3';
+const LC_USER_KEY = 'lc_user';
+const LC_COOKIE_KEY = 'lc_cookie';
 
-function saveDone() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify([...done]));
-}
-function toggleDone(key) {
-  if (done.has(key)) done.delete(key); else done.add(key);
-  saveDone();
-  updateStats();
-}
+// Safe localStorage access (private/incognito may throw)
+function lsGet(k) { try { return localStorage.getItem(k); } catch(e) { return null; } }
+function lsSet(k,v) { try { localStorage.setItem(k,v); } catch(e) {} }
+function lsDel(k) { try { localStorage.removeItem(k); } catch(e) {} }
 
-// ─── RENDER ──────────────────────────────────────────────────────────────────
-function diffClass(d) {
-  if(d==='Easy') return 'diff-easy';
-  if(d==='Med') return 'diff-med';
-  return 'diff-hard';
-}
+let done = new Set(JSON.parse(lsGet(DONE_KEY) || '[]'));
+
+function saveDone() { lsSet(DONE_KEY, JSON.stringify([...done])); }
+function markDone(key) { done.add(key); }
+
+// ═══════════════════════════════════════════════════════════════
+//  SLUG INDEX — maps leetcode slug → sheet keys
+// ═══════════════════════════════════════════════════════════════
+const slugIndex = (() => {
+  const idx = {};
+  function add(url, key) {
+    try {
+      const slug = new URL(url).pathname.replace(/\/+$/,'').split('/').pop();
+      if (slug) (idx[slug] = idx[slug] || []).push(key);
+    } catch(e) {}
+  }
+  topics.forEach(t => t.techniques.forEach((tech, ti) =>
+    tech.problems.forEach((p, pi) => add(p.url, `${t.id}_${ti}_${pi}`))
+  ));
+  miscProblems.forEach((p, i) => add(p.url, `misc_${i}`));
+  return idx;
+})();
+
+// ═══════════════════════════════════════════════════════════════
+//  RENDER
+// ═══════════════════════════════════════════════════════════════
+const dc = d => d==='Easy'?'diff-easy':d==='Med'?'diff-med':'diff-hard';
 
 function buildTabs() {
-  const tabs = document.getElementById('nav-tabs');
+  const nav = document.getElementById('nav-tabs');
   topics.forEach(t => {
     const b = document.createElement('button');
-    b.className = 'tab-btn';
-    b.textContent = t.name;
-    b.dataset.id = t.id;
+    b.className = 'tab-btn'; b.textContent = t.name; b.dataset.id = t.id;
     b.onclick = () => switchTab(t.id);
-    tabs.appendChild(b);
+    nav.appendChild(b);
   });
   const m = document.createElement('button');
-  m.className = 'tab-btn misc-tab';
-  m.textContent = '🎲 Mock Test';
-  m.dataset.id = 'misc';
+  m.className = 'tab-btn misc-tab'; m.textContent = '🎲 Mock Test'; m.dataset.id = 'misc';
   m.onclick = () => switchTab('misc');
-  tabs.appendChild(m);
+  nav.appendChild(m);
 }
 
 function switchTab(id) {
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.id === id));
-  document.querySelectorAll('.topic-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-'+id));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.id===id));
+  document.querySelectorAll('.topic-panel').forEach(p => p.classList.toggle('active', p.id==='panel-'+id));
 }
 
 function buildTopics() {
   const main = document.getElementById('main-content');
   topics.forEach(t => {
     const panel = document.createElement('div');
-    panel.className = 'topic-panel';
-    panel.id = 'panel-'+t.id;
-
+    panel.className = 'topic-panel'; panel.id = 'panel-'+t.id;
     let html = `<div class="topic-header">
       <div class="topic-title">${t.name.replace(/&/g,'<span class="accent"> & </span>')}</div>
       <div class="topic-desc">${t.desc}</div>
     </div>`;
-
     t.techniques.forEach((tech, ti) => {
-      const techKey = t.id+'_'+ti;
-      let problemsHtml = '';
+      const tk = `${t.id}_${ti}`;
+      let rows = '';
       tech.problems.forEach((p, pi) => {
-        const key = t.id+'_'+ti+'_'+pi;
-        const isDone = done.has(key);
-        problemsHtml += `<div class="problem-row${isDone?' done':''}" data-key="${key}">
+        const key = `${t.id}_${ti}_${pi}`;
+        rows += `<div class="problem-row${done.has(key)?' done':''}" data-key="${key}">
           <div class="check-box" onclick="toggleRow('${key}')">✓</div>
           <a class="problem-link" href="${p.url}" target="_blank" rel="noopener">${p.name}</a>
-          <span class="difficulty-tag ${diffClass(p.diff)}">${p.diff}</span>
+          <span class="difficulty-tag ${dc(p.diff)}">${p.diff}</span>
           <span class="topic-tag">${t.name.split(' ')[0]}</span>
         </div>`;
       });
-
-      html += `<div class="technique" id="tech-${techKey}">
-        <div class="technique-header" onclick="toggleTech('tech-${techKey}')">
+      html += `<div class="technique" id="tech-${tk}">
+        <div class="technique-header" onclick="toggleTech('tech-${tk}')">
           <div class="technique-num">${String(ti+1).padStart(2,'0')}</div>
           <div class="technique-name">${tech.name}</div>
           <div class="technique-meta">
-            <span class="tech-progress" id="tp-${techKey}"></span>
+            <span class="tech-progress" id="tp-${tk}"></span>
             <span class="chevron">▾</span>
           </div>
         </div>
         <div class="technique-body">
           <div class="technique-note">💡 ${tech.note}</div>
-          ${problemsHtml}
+          ${rows}
         </div>
       </div>`;
     });
-
     panel.innerHTML = html;
     main.appendChild(panel);
   });
-
-  // misc panel
   buildMisc(main);
 }
 
 function buildMisc(main) {
   const panel = document.createElement('div');
-  panel.className = 'topic-panel';
-  panel.id = 'panel-misc';
-
-  let filterHtml = `<div class="filter-bar">
+  panel.className = 'topic-panel'; panel.id = 'panel-misc';
+  let grid = '<div class="misc-grid" id="misc-grid">';
+  miscProblems.forEach((p, i) => {
+    const key = `misc_${i}`;
+    grid += `<div class="misc-card${done.has(key)?' done':''}" data-key="${key}" data-diff="${p.diff}">
+      <div class="check-box" onclick="toggleRow('${key}')">✓</div>
+      <a class="problem-link" href="${p.url}" target="_blank" rel="noopener">${p.name}</a>
+      <span class="difficulty-tag ${dc(p.diff)}">${p.diff}</span>
+      <span class="topic-tag">${p.tag}</span>
+    </div>`;
+  });
+  grid += '</div>';
+  panel.innerHTML = `<div class="topic-header">
+    <div class="topic-title">🎲 Mock <span class="accent">Test</span></div>
+    <div class="topic-desc">All topics shuffled — challenge yourself without knowing the pattern. Treat each like a real interview problem.</div>
+  </div>
+  <div class="filter-bar">
     <span class="filter-label">Filter:</span>
     <button class="filter-btn active" onclick="filterMisc('all',this)">All</button>
     <button class="filter-btn f-easy" onclick="filterMisc('Easy',this)">Easy</button>
     <button class="filter-btn f-med" onclick="filterMisc('Med',this)">Med</button>
     <button class="filter-btn f-hard" onclick="filterMisc('Hard',this)">Hard</button>
-  </div>`;
-
-  let gridHtml = '<div class="misc-grid" id="misc-grid">';
-  miscProblems.forEach((p, i) => {
-    const key = 'misc_'+i;
-    const isDone = done.has(key);
-    gridHtml += `<div class="misc-card${isDone?' done':''}" data-key="${key}" data-diff="${p.diff}">
-      <div class="check-box" onclick="toggleRow('${key}')">✓</div>
-      <a class="problem-link" href="${p.url}" target="_blank" rel="noopener">${p.name}</a>
-      <span class="difficulty-tag ${diffClass(p.diff)}">${p.diff}</span>
-      <span class="topic-tag">${p.tag}</span>
-    </div>`;
-  });
-  gridHtml += '</div>';
-
-  panel.innerHTML = `<div class="topic-header">
-    <div class="topic-title">🎲 Mock <span class="accent">Test</span></div>
-    <div class="topic-desc">All topics shuffled together — challenge yourself without knowing which pattern to apply. Treat each problem as if you're seeing it for the first time in an interview.</div>
   </div>
-  ${filterHtml}${gridHtml}`;
+  ${grid}`;
   main.appendChild(panel);
 }
 
+// ═══════════════════════════════════════════════════════════════
+//  INTERACTIONS
+// ═══════════════════════════════════════════════════════════════
 window.filterMisc = function(type, btn) {
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
   btn.classList.add('active');
-  document.querySelectorAll('#misc-grid .misc-card').forEach(card => {
-    card.style.display = (type==='all' || card.dataset.diff===type) ? '' : 'none';
-  });
+  document.querySelectorAll('#misc-grid .misc-card').forEach(c =>
+    c.style.display = (type==='all' || c.dataset.diff===type) ? '' : 'none'
+  );
 };
 
-window.toggleTech = function(id) {
-  document.getElementById(id).classList.toggle('open');
-};
+window.toggleTech = function(id) { document.getElementById(id).classList.toggle('open'); };
 
 window.toggleRow = function(key) {
-  toggleDone(key);
-  // update row visual
-  document.querySelectorAll(`[data-key="${key}"]`).forEach(el => {
-    el.classList.toggle('done', done.has(key));
-  });
-  updateTechProgress();
+  if (done.has(key)) done.delete(key); else done.add(key);
+  saveDone();
+  document.querySelectorAll(`[data-key="${key}"]`).forEach(el => el.classList.toggle('done', done.has(key)));
+  updateStats();
 };
 
-function updateTechProgress() {
-  topics.forEach((t, ti) => {
-    t.techniques.forEach((tech, teci) => {
-      const techKey = t.id+'_'+teci;
-      const total = tech.problems.length;
-      const completed = tech.problems.filter((_, pi) => done.has(t.id+'_'+teci+'_'+pi)).length;
-      const el = document.getElementById('tp-'+techKey);
-      if (el) el.textContent = `${completed}/${total}`;
-    });
-  });
-}
-
 function updateStats() {
-  // count only topic problems (not misc)
-  let totalProblems = 0;
-  let doneProblems = 0;
-  topics.forEach(t => {
-    t.techniques.forEach((tech, teci) => {
-      tech.problems.forEach((_, pi) => {
-        totalProblems++;
-        if (done.has(t.id+'_'+teci+'_'+pi)) doneProblems++;
-      });
-    });
-  });
-  // misc
-  miscProblems.forEach((_, i) => {
-    totalProblems++;
-    if (done.has('misc_'+i)) doneProblems++;
-  });
-
-  document.getElementById('total-done').textContent = doneProblems;
-  document.getElementById('total-count').textContent = totalProblems;
-  const pct = totalProblems ? Math.round(doneProblems/totalProblems*100) : 0;
-  document.getElementById('global-bar').style.width = pct+'%';
+  let total = 0, doneCount = 0;
+  topics.forEach(t => t.techniques.forEach((tech, ti) =>
+    tech.problems.forEach((_, pi) => { total++; if(done.has(`${t.id}_${ti}_${pi}`)) doneCount++; })
+  ));
+  miscProblems.forEach((_,i) => { total++; if(done.has(`misc_${i}`)) doneCount++; });
+  document.getElementById('stat-done').textContent = doneCount;
+  document.getElementById('stat-total').textContent = total;
+  const pct = total ? Math.round(doneCount/total*100) : 0;
+  document.getElementById('prog-bar').style.width = pct+'%';
   document.getElementById('pct-label').textContent = pct+'%';
-  updateTechProgress();
+  // technique counters
+  topics.forEach(t => t.techniques.forEach((tech, ti) => {
+    const el = document.getElementById(`tp-${t.id}_${ti}`);
+    if (!el) return;
+    const c = tech.problems.filter((_,pi) => done.has(`${t.id}_${ti}_${pi}`)).length;
+    el.textContent = `${c}/${tech.problems.length}`;
+  }));
 }
 
-// ─── LEETCODE SYNC ───────────────────────────────────────────────────────────
-
-const LC_USER_KEY  = 'lc_username';
-const LC_COOKIE_KEY = 'lc_session_cookie';
-
-// Build a lookup: problem title slug → array of sheet keys
-// We store slugs extracted from leetcode URLs (the last path segment)
-function buildSlugIndex() {
-  const idx = {};
-  function addSlug(url, key) {
-    try {
-      const slug = new URL(url).pathname.replace(/\/+$/, '').split('/').pop();
-      if (!idx[slug]) idx[slug] = [];
-      idx[slug].push(key);
-    } catch(e) {}
-  }
-  topics.forEach(t => {
-    t.techniques.forEach((tech, teci) => {
-      tech.problems.forEach((p, pi) => {
-        addSlug(p.url, t.id+'_'+teci+'_'+pi);
-      });
-    });
-  });
-  miscProblems.forEach((p, i) => {
-    addSlug(p.url, 'misc_'+i);
-  });
-  return idx;
-}
-const slugIndex = buildSlugIndex();
-
+// ═══════════════════════════════════════════════════════════════
+//  MODAL — open only when user explicitly clicks Sync LeetCode
+// ═══════════════════════════════════════════════════════════════
 function openModal() {
-  document.getElementById('lc-modal').classList.add('open');
-  const saved = localStorage.getItem(LC_USER_KEY) || '';
-  document.getElementById('lc-username-input').value = saved;
-  const savedCookie = localStorage.getItem(LC_COOKIE_KEY) || '';
-  document.getElementById('lc-cookie-input').value = savedCookie;
-  if (savedCookie) {
-    document.getElementById('cookie-toggle-cb').checked = true;
-    document.getElementById('cookie-section').classList.add('show');
+  const modal = document.getElementById('lc-modal');
+  modal.classList.add('open');
+  // Pre-fill if already connected
+  const user = lsGet(LC_USER_KEY) || '';
+  const cookie = lsGet(LC_COOKIE_KEY) || '';
+  document.getElementById('lc-user-input').value = user;
+  document.getElementById('lc-cookie-input').value = cookie;
+  if (cookie) {
+    document.getElementById('cookie-cb').checked = true;
+    document.getElementById('cookie-fields').classList.add('show');
   }
-  setStatus('', '');
+  // Show disconnect button only if already connected
+  document.getElementById('disconnect-btn').style.display = user ? 'block' : 'none';
+  setSyncStatus('','');
 }
-function closeModal() {
-  document.getElementById('lc-modal').classList.remove('open');
-}
+
+function closeModal() { document.getElementById('lc-modal').classList.remove('open'); }
+
+// Close on backdrop click
 document.getElementById('lc-modal').addEventListener('click', e => {
   if (e.target === e.currentTarget) closeModal();
 });
+// Close on Escape
+document.addEventListener('keydown', e => { if (e.key==='Escape') closeModal(); });
 
-window.toggleCookieSection = function(cb) {
-  document.getElementById('cookie-section').classList.toggle('show', cb.checked);
-};
-
-function setStatus(type, msg) {
+function setSyncStatus(type, msg) {
   const el = document.getElementById('sync-status');
-  el.className = 'sync-status' + (type ? ' '+type+' show' : '');
+  el.className = 'sync-status' + (type ? ` ${type} show` : '');
   el.innerHTML = msg;
 }
 
-window.disconnectLC = function() {
-  localStorage.removeItem(LC_USER_KEY);
-  localStorage.removeItem(LC_COOKIE_KEY);
-  updateLCChip();
-  setStatus('ok', '✓ Disconnected. Manual checkboxes are still saved.');
-};
-
-function updateLCChip() {
-  const area = document.getElementById('lc-connect-area');
-  const user = localStorage.getItem(LC_USER_KEY);
+// ═══════════════════════════════════════════════════════════════
+//  LEETCODE AREA — chip when connected, button when not
+// ═══════════════════════════════════════════════════════════════
+function refreshLCArea() {
+  const area = document.getElementById('lc-area');
+  const user = lsGet(LC_USER_KEY);
   if (user) {
-    area.innerHTML = `<div class="lc-username-chip" onclick="openModal()" title="Click to manage sync">
-      🟠 <span>${user}</span>
-      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/></svg>
+    area.innerHTML = `<div class="lc-connected-chip" onclick="openModal()" title="Connected — click to manage">
+      <span class="chip-dot"></span>
+      <span>${user}</span>
+      <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/></svg>
     </div>`;
   } else {
     area.innerHTML = `<button class="lc-sync-btn" onclick="openModal()">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg>
       Sync LeetCode
     </button>`;
   }
 }
 
-// ── Fetch accepted submissions via LeetCode's public GraphQL ─────────────────
-// Uses a CORS-friendly proxy since LeetCode's graphql blocks direct browser calls.
-// Falls back to direct LeetCode graphql with credentials if cookie is provided.
+window.disconnectLC = function() {
+  lsDel(LC_USER_KEY); lsDel(LC_COOKIE_KEY);
+  refreshLCArea();
+  document.getElementById('disconnect-btn').style.display = 'none';
+  setSyncStatus('ok', '✓ Disconnected. Your manual checkmarks are still saved.');
+};
 
-async function fetchAllACSlugs(username, cookie) {
+// ═══════════════════════════════════════════════════════════════
+//  LEETCODE FETCH — CORS proxy, no Vercel functions needed
+// ═══════════════════════════════════════════════════════════════
+async function fetchSlugs(username, cookie) {
   const slugs = new Set();
 
-  if (cookie) {
-    // Full history via authenticated GraphQL directly to LeetCode
-    // This works because cookie makes it same-origin-equivalent session
-    try {
-      const res = await fetchLCGraphQL({
-        query: `query userSolvedProblems($username: String!, $limit: Int!, $skip: Int!) {
-          recentAcSubmissionList(username: $username, limit: $limit) {
-            titleSlug
-          }
-          matchedUser(username: $username) {
-            submitStatsGlobal { acSubmissionNum { count difficulty } }
-          }
-        }`,
-        variables: { username, limit: 20, skip: 0 }
-      }, cookie);
-
-      // With cookie, try to get full accepted list via userProblemsSolved
-      const res2 = await fetchLCGraphQL({
-        query: `query userSolvedFull {
-          userSolvedProblems: recentAcSubmissionList(username: "${username}", limit: 100) {
-            titleSlug
-          }
-        }`,
-        variables: {}
-      }, cookie);
-
-      const list = res2?.data?.userSolvedProblems || res?.data?.recentAcSubmissionList || [];
-      list.forEach(s => slugs.add(s.titleSlug));
-
-      // Also get public recent
-      const pub = await fetchPublicRecent(username);
-      pub.forEach(s => slugs.add(s));
-
-    } catch(e) {
-      // fall through to public
-      const pub = await fetchPublicRecent(username);
-      pub.forEach(s => slugs.add(s));
+  // PRIMARY: alfa-leetcode-api (public CORS proxy, no auth needed)
+  // Returns: { submission: [{titleSlug, ...}] }
+  try {
+    const url = `https://alfa-leetcode-api.onrender.com/${encodeURIComponent(username)}/acSubmission?limit=100`;
+    const r = await fetch(url, { signal: AbortSignal.timeout(9000) });
+    if (r.ok) {
+      const d = await r.json();
+      const list = d.submission || d.acSubmission || [];
+      list.forEach(s => s.titleSlug && slugs.add(s.titleSlug));
+      if (slugs.size > 0) return slugs; // success
     }
-  } else {
-    // Public only: last 20 AC via alfa-leetcode-api proxy
-    const pub = await fetchPublicRecent(username);
-    pub.forEach(s => slugs.add(s));
-  }
+  } catch(e) { /* fall through */ }
 
+  // FALLBACK: LeetCode's own GraphQL endpoint
+  // Only works if browser doesn't block CORS (Chrome with no SameSite issues)
+  try {
+    const body = JSON.stringify({
+      query: `query recent($u:String!){recentAcSubmissionList(username:$u,limit:20){titleSlug}}`,
+      variables: { u: username }
+    });
+    const headers = { 'Content-Type': 'application/json' };
+    if (cookie) {
+      headers['Cookie'] = `LEETCODE_SESSION=${cookie}`;
+      headers['x-csrftoken'] = 'csrf';
+    }
+    const r = await fetch('https://leetcode.com/graphql/', {
+      method: 'POST', headers, credentials: 'omit',
+      body, signal: AbortSignal.timeout(10000)
+    });
+    if (r.ok) {
+      const d = await r.json();
+      (d?.data?.recentAcSubmissionList || []).forEach(s => s.titleSlug && slugs.add(s.titleSlug));
+    }
+  } catch(e) { /* ignore */ }
+
+  if (slugs.size === 0) {
+    throw new Error(
+      'Could not reach LeetCode API. ' +
+      'Make sure your LeetCode profile is <strong>Public</strong> ' +
+      '(Settings → Privacy → Profile visibility → Public), then try again.'
+    );
+  }
   return slugs;
 }
 
-async function fetchPublicRecent(username) {
-  // Try two public proxy endpoints (one may be down)
-  const proxies = [
-    `https://alfa-leetcode-api.onrender.com/${username}/acSubmission?limit=100`,
-    `https://leetcode-api-pied.vercel.app/user/${username}`,
-  ];
-
-  // Primary: alfa-leetcode-api (returns acSubmission list with titleSlug)
-  try {
-    const r = await fetch(proxies[0], { signal: AbortSignal.timeout(8000) });
-    if (r.ok) {
-      const d = await r.json();
-      // response: { submission: [{titleSlug, title, ...}] }
-      const list = d.submission || d.acSubmission || [];
-      if (list.length > 0) return list.map(s => s.titleSlug).filter(Boolean);
-    }
-  } catch(e) {}
-
-  // Fallback: direct LeetCode graphql (may hit CORS, but works in some browsers)
-  try {
-    const d = await fetchLCGraphQL({
-      query: `query recentAC($username: String!) {
-        recentAcSubmissionList(username: $username, limit: 20) { titleSlug }
-      }`,
-      variables: { username }
-    }, null);
-    return (d?.data?.recentAcSubmissionList || []).map(s => s.titleSlug).filter(Boolean);
-  } catch(e) {}
-
-  throw new Error('Could not reach LeetCode API. Make sure your profile is public and try again.');
-}
-
-async function fetchLCGraphQL(body, cookie) {
-  const headers = { 'Content-Type': 'application/json' };
-  if (cookie) {
-    headers['Cookie'] = `LEETCODE_SESSION=${cookie}`;
-    headers['x-csrftoken'] = 'nocheck';
-  }
-  const r = await fetch('https://leetcode.com/graphql/', {
-    method: 'POST',
-    headers,
-    credentials: cookie ? 'include' : 'omit',
-    body: JSON.stringify(body),
-    signal: AbortSignal.timeout(10000)
+function applySlugs(slugs) {
+  let newlyMarked = 0;
+  slugs.forEach(slug => {
+    (slugIndex[slug] || []).forEach(key => {
+      if (!done.has(key)) { done.add(key); newlyMarked++; }
+      document.querySelectorAll(`[data-key="${key}"]`).forEach(el => el.classList.add('done'));
+    });
   });
-  return r.json();
+  saveDone();
+  updateStats();
+  return newlyMarked;
 }
 
-// ── Main sync runner ──────────────────────────────────────────────────────────
 window.runSync = async function() {
-  const username = document.getElementById('lc-username-input').value.trim();
-  const cookie = document.getElementById('cookie-toggle-cb').checked
-    ? document.getElementById('lc-cookie-input').value.trim()
-    : '';
+  const username = document.getElementById('lc-user-input').value.trim();
+  if (!username) { setSyncStatus('error','⚠ Please enter your LeetCode username.'); return; }
 
-  if (!username) {
-    setStatus('error', '⚠ Please enter your LeetCode username.');
-    return;
-  }
+  const useCookie = document.getElementById('cookie-cb').checked;
+  const cookie = useCookie ? document.getElementById('lc-cookie-input').value.trim() : '';
 
   const btn = document.getElementById('sync-btn');
   btn.disabled = true;
-  setStatus('info', '<span class="spinner"></span> Fetching your accepted submissions from LeetCode…');
+  setSyncStatus('info', '<span class="spinner"></span> Fetching your accepted submissions…');
 
   try {
-    const slugs = await fetchAllACSlugs(username, cookie);
+    const slugs = await fetchSlugs(username, cookie);
+    const newlyMarked = applySlugs(slugs);
 
-    if (slugs.size === 0) {
-      setStatus('error', '⚠ No accepted submissions found. Make sure your LeetCode profile is set to <strong>public</strong> and your username is correct.');
-      btn.disabled = false;
-      return;
-    }
+    // Persist credentials only after a successful sync
+    lsSet(LC_USER_KEY, username);
+    if (cookie) lsSet(LC_COOKIE_KEY, cookie); else lsDel(LC_COOKIE_KEY);
+    refreshLCArea();
+    document.getElementById('disconnect-btn').style.display = 'block';
 
-    let matched = 0;
-    slugs.forEach(slug => {
-      const keys = slugIndex[slug];
-      if (keys) {
-        keys.forEach(key => {
-          if (!done.has(key)) {
-            done.add(key);
-            matched++;
-            // Update DOM
-            document.querySelectorAll(`[data-key="${key}"]`).forEach(el => {
-              el.classList.add('done');
-            });
-          }
-        });
-      }
-    });
-
-    saveDone();
-    updateStats();
-
-    // Save credentials
-    localStorage.setItem(LC_USER_KEY, username);
-    if (cookie) localStorage.setItem(LC_COOKIE_KEY, cookie);
-    else localStorage.removeItem(LC_COOKIE_KEY);
-    updateLCChip();
-
-    const mode = cookie ? 'full history (up to 100 recent AC)' : 'recent 20 accepted submissions';
-    setStatus('ok',
-      `✓ Synced <strong>${slugs.size}</strong> accepted submission${slugs.size!==1?'s':''} (${mode}).<br>` +
-      `<strong>${matched}</strong> new problem${matched!==1?'s':''} marked as done on this sheet.` +
-      (cookie ? '' : '<br><small style="opacity:0.7">Tip: add your session cookie above to sync your complete history.</small>')
+    setSyncStatus('ok',
+      `✓ Found <strong>${slugs.size}</strong> accepted submission${slugs.size!==1?'s':''}. ` +
+      `<strong>${newlyMarked}</strong> new problem${newlyMarked!==1?'s':''} marked as done.` +
+      (!cookie ? '<br><small style="opacity:0.7">Tip: add your session cookie above for up to 100 submissions instead of 20.</small>' : '')
     );
-
   } catch(err) {
-    setStatus('error', `⚠ ${err.message || 'Unknown error. Check your username and try again.'}`);
+    setSyncStatus('error', `⚠ ${err.message || 'Unknown error. Please try again.'}`);
   }
-
   btn.disabled = false;
 };
 
-// Auto-sync on page load if username is saved
-(async function autoSync() {
-  const username = localStorage.getItem(LC_USER_KEY);
-  if (!username) return;
-  updateLCChip();
+// ═══════════════════════════════════════════════════════════════
+//  SILENT AUTO-SYNC — ONLY runs if user has previously connected.
+//  Never shows a modal. Never prompts. Completely invisible.
+// ═══════════════════════════════════════════════════════════════
+async function silentSync() {
+  const username = lsGet(LC_USER_KEY);
+  if (!username) return; // user never connected — do nothing at all
+  const cookie = lsGet(LC_COOKIE_KEY) || '';
   try {
-    const cookie = localStorage.getItem(LC_COOKIE_KEY) || '';
-    const slugs = await fetchAllACSlugs(username, cookie);
-    slugs.forEach(slug => {
-      (slugIndex[slug] || []).forEach(key => {
-        done.add(key);
-        document.querySelectorAll(`[data-key="${key}"]`).forEach(el => el.classList.add('done'));
-      });
-    });
-    saveDone();
-    updateStats();
-  } catch(e) { /* silent fail on auto-sync */ }
-})();
+    const slugs = await fetchSlugs(username, cookie);
+    applySlugs(slugs);
+  } catch(e) {
+    // silent fail — don't bother the user
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════════════
 buildTabs();
 buildTopics();
 switchTab('arrays');
 updateStats();
-updateLCChip();
+refreshLCArea();
+
+// Silent sync runs in background — only if user has previously connected
+// Uses requestIdleCallback so it doesn't block the initial render
+if (window.requestIdleCallback) {
+  requestIdleCallback(() => silentSync(), { timeout: 3000 });
+} else {
+  setTimeout(silentSync, 1500);
+}
 </script>
 </body>
 </html>
